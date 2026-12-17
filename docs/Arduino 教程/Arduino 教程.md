@@ -117,10 +117,7 @@ F - 用于从板接收串行数据并将串行数据发送到板的串行监视
 
 树莓派Pico板上的指示灯开始闪烁。
 
-![](media/e12ecf9006915a143134d18d53643ee4.png)
-![](media/6f49241878e04e8ba4edd30fb2714249.png)
-
-1秒
+![](media/e12ecf9006915a143134d18d53643ee4.png)![](media/6f49241878e04e8ba4edd30fb2714249.png)
 
 单击工具→端口→COMx(Raspberry Pi Pico)。COMx的X在不同的电脑上是不同的。请在你的电脑上选择正确的COM口。在这个的例子中，它是COM15。
 
@@ -156,9 +153,9 @@ F - 用于从板接收串行数据并将串行数据发送到板的串行监视
 
 项目元件：
 
-|![](media/8ea81d60b8e2132c358041235490b7d5.jpeg)|![](media/3bdcc62cfa661d2b860a76e28537e21e.png)|
-|-|-|
-|树莓派Pico板*1|USB 线*1|
+| ![2db038cb38e0beabf2f9e14043d23a6f](media/2db038cb38e0beabf2f9e14043d23a6f.jpeg) | ![](media/3bdcc62cfa661d2b860a76e28537e21e.png) |
+| ------------------------------------------------------------ | ----------------------------------------------- |
+| 树莓派Pico板*1                                               | USB 线*1                                        |
 
 项目接线：
 
@@ -194,12 +191,6 @@ F - 用于从板接收串行数据并将串行数据发送到板的串行监视
 
 树莓派Pico板上有个板载LED，这个LED是固定接在树莓派Pico板上的GP25引脚，在这个项目中，我们将来学习使板载LED闪烁。
 
-项目元件：
-
-|![](media/8ea81d60b8e2132c358041235490b7d5.jpeg)|![](media/3bdcc62cfa661d2b860a76e28537e21e.png)|
-|-|-|
-|树莓派Pico板*1|USB 线*1|
-
 项目接线：
 
 在本项目中，我们通过USB线将树莓派Pico板和电脑连接起来
@@ -228,10 +219,7 @@ F - 用于从板接收串行数据并将串行数据发送到板的串行监视
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：树莓派Pico板的LED开始闪烁，循环进行。
 
-![](media/e12ecf9006915a143134d18d53643ee4.png)
-![](media/6f49241878e04e8ba4edd30fb2714249.png)
-
-1秒
+![](media/e12ecf9006915a143134d18d53643ee4.png)![](media/6f49241878e04e8ba4edd30fb2714249.png)
 
 ### 项目 03：外接灯闪烁 
 
@@ -251,7 +239,7 @@ F - 用于从板接收串行数据并将串行数据发送到板的串行监视
 
 （1）LED:
 
-![](media/081141eed6146deed2bfbd8e55a8465b.jpeg)
+![3ec5906fad2172708d449390140f55e6](media/3ec5906fad2172708d449390140f55e6.png)
 
 LED是一种被称为“发光二极管”的半导体，是一种由半导体材料(硅、硒、锗等)制成的电子器件。它有正极和负极。短腿为负极，接GND，长腿为正极，接3.3V或5V。
 
@@ -379,10 +367,7 @@ I = U / R = 3 V / 10 KΩ= 0.0003A= 0.3mA。
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：电路中的LED开始闪烁，循环进行。
 
-![](media/77dec960e108229b6d97b4af9a2db902.png)
-![](media/2dcc6a55b77b4175b5175f717eb196c3.png)
-
-5秒
+![](media/77dec960e108229b6d97b4af9a2db902.png)![](media/2dcc6a55b77b4175b5175f717eb196c3.png)
 
 ### 项目 04：呼吸灯
 
@@ -450,8 +435,7 @@ PWM占空比越长，输出功率越高。既然我们了解了这种关系，�
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：电路中的LED从暗逐渐变亮，再从亮逐渐变暗，就像呼吸一样，循环进行。
 
-![](media/e4789bf063f7fdca158b7a87011a02de.png)
-![](media/3673c95868f245ee28365de8e51d2ced.png)
+![](media/e4789bf063f7fdca158b7a87011a02de.png)![](media/3673c95868f245ee28365de8e51d2ced.png)
 
 ### 项目 05：交通灯
 
@@ -488,9 +472,10 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 项目元件：
 
 |![](media/b18fe281156b29c44796f72222718d58.jpeg)|![](media/6092b6a258930909aa3e098283b36c87.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/f1a86fc81ab4b043263ce7e01e14d470.png)|
+|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|公对母杜邦线若干|RGB LED*1|
 |![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|220Ω电阻*3|面包板*1|USB 线*1||
+|220Ω电阻*3|面包板*1|USB 线*1|-|
 
 元件知识：
 
@@ -561,7 +546,7 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|公对母杜邦线若干|一位数码管*1|
 |![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|220Ω电阻*8|面包板*1|USB 线*1||
+|220Ω电阻*8|面包板*1|USB 线*1|-|
 
  元件知识：
 
@@ -606,8 +591,8 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 |![](media/3494ab155507e129f563102efb9faebb.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/ee7a4ecd35ef268149e31fb9d62c8227.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|220Ω 电阻*8|四位数码管*1|
-|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|面包板*1|公对母杜邦线若干|USB 线*1||
+|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|面包板*1|公对母杜邦线若干|USB 线*1|
 
 元件知识：
 
@@ -646,8 +631,8 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 |![](media/b18fe281156b29c44796f72222718d58.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/d226a1f3c801ac78321f0692143c853e.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|8*8点阵屏*1|USB 线*1|
-|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)||
-|公对母杜邦线若干|220Ω 电阻*8|面包板*1||
+|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|
+|公对母杜邦线若干|220Ω 电阻*8|面包板*1|
 
 元件知识：
 
@@ -697,10 +682,9 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 
 ![](media/858b189f06ad68afe051b15043b2affd.png)
 
-引脚说明：
-
-|13引脚OE|是一个输出使能引脚，用于确保锁存器的数据是否输入到Q0-Q7引脚。在低电平时，不输出高电平。在本实验中，我们直接连接GND，保持低电平输出数据。|
+|引脚|说明|
 |-|-|
+|13引脚OE|是一个输出使能引脚，用于确保锁存器的数据是否输入到Q0-Q7引脚。在低电平时，不输出高电平。在本实验中，我们直接连接GND，保持低电平输出数据。|
 |14引脚SI|这是74HC595接收数据的引脚，即串行数据输入端，一次只能输入一位，那么连续输入8次，就可以组成一个字节了。|
 |10引脚SCLR|一个初始化存储寄存器管脚的管脚。在低电平时初始化内部存储寄存器。在这个实验中，我们连接VCC以保持高水平。|
 |11引脚SCK|移位寄存器的时钟引脚，上升沿时，移位寄存器中的数据整体后移，并接收新的数据输入|
@@ -714,8 +698,7 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 
 注意：需要注意74HC595N芯片插入的方向
 
-![](media/ec1ecffbdf054501b67abeeb96917e73.png)
-![](media/5a0de137092d094f6007098ac141586a.png)
+![](media/ec1ecffbdf054501b67abeeb96917e73.png)![](media/5a0de137092d094f6007098ac141586a.png)
 
 ![](media/c96c92db4125b2cc518a0ed5f72e33f9.png)
 
@@ -750,11 +733,13 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 ![](media/9197d4aff9356c585b7ef68e33a6881d.png)
 
 晶体管:
-由于蜂鸣器需要很大的电流，ESP32输出能力的GPIO不能满足要求，这里需要一个NPN型晶体管来放大电流。晶体管，全称:半导体晶体管，是一种控制电流的半导体器件。晶体管可以用来放大微弱信号，也可以用作开关。它有三个电极(pin)：基极(b)，集电极(c)和发射极(e)。当电流通过“be”之间时，“ce”将允许几倍的电流通过(晶体管放大)，此时，晶体管在放大区工作。当“be”之间的电流超过某个值时，“ce”将不再允许电流增加，此时晶体管工作在饱和区。晶体管有两种类型如下所示：PNP和NPN
+由于蜂鸣器需要很大的电流，ESP32输出能力的GPIO不能满足要求，这里需要一个NPN型晶体管来放大电流。晶体管，全称:半导体晶体管，是一种控制电流的半导体器件。晶体管可以用来放大微弱信号，也可以用作开关。它有三个电极(pin)：基极(b)，集电极(c)和发射极(e)。当电流通过“be”之间时，“ce”将允许几倍的电流通过(晶体管放大)，此时，晶体管在放大区工作。当“be”之间的电流超过某个值时，“ce”将不再允许电流增加，此时晶体管工作在饱和区。
+
+晶体管有两种类型如下所示：PNP晶体管和NPN晶体管
 
 ![](media/02dad9f2fcac0d7bfe4cc135d2301aa6.png)
 
-PNP晶体管 NPN晶体管
+
 
 在我们的套件中，PNP晶体管标记为8550,NPN晶体管标记为8050。
 
@@ -837,13 +822,16 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 
 一按下按键电路就通啦，但是松开之后就又断了。可是为什么按下才通电呢？这得从按键的内部构造说起。没按下之前，电流从按键的一端过不去另一端；按下的时候，按键内部的金属片把两边连接起来让电流通过。
 
-按键内部结构如图：![](media/d2a204e61c768f18924150db58aee093.png)，未按下按键之前，1、2就是导通的，3、4也是导通的，但是1、3或1、4或2、3或2、4是断开（不通）的；只有按下按键时，1、3或1、4或2、3或2、4才是导通的。
+按键内部结构如图：![](media/d2a204e61c768f18924150db58aee093.png)
+
+未按下按键之前，1、2就是导通的，3、4也是导通的，但是1、3或1、4或2、3或2、4是断开（不通）的；只有按下按键时，1、3或1、4或2、3或2、4才是导通的。
 
 在设计电路时，按键开关是最常用的一种元件。
 
-按键的原理图:     
-![](media/5e42fde9876f9be810d85a7fb8b331f7.png)
-![](media/8677548f9e756281629430d66ba3a460.png)  
+按键的原理图:
+
+![](media/5e42fde9876f9be810d85a7fb8b331f7.png)![](media/8677548f9e756281629430d66ba3a460.png)  
+
 什么是按键抖动？
 
 我们想象的开关电路是“按下按键-立刻导通”“再次按下-立刻断开”，而实际上并非如此。
@@ -897,10 +885,10 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 |![](media/222aee34a428755aaf97b711ded3f09a.jpeg)|![](media/a148c40620767714cde78f41a4822528.png)|![](media/36f15610f430e5d5138f4e4fb721c40f.png)|![](media/ef77f5a64c382157fc2dea21ec373fef.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|倾斜开关*1|红色 LED*4|
-|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/845d05a6108b1662b828610ba9dcb788.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|面包板*1|220Ω电阻*4|USB 线*1||
-|![](media/da8a2a9d15baf7280966f3fdbb025a8c.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)||
-|10KΩ电阻*1|跳线若干|公对母杜邦线若干||
+|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/845d05a6108b1662b828610ba9dcb788.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|面包板*1|220Ω电阻*4|USB 线*1|
+|![](media/da8a2a9d15baf7280966f3fdbb025a8c.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|
+|10KΩ电阻*1|跳线若干|公对母杜邦线若干|
 
 元件知识：
 
@@ -949,8 +937,8 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 |面包板*1|公对母杜邦线若干|220Ω电阻*1|USB 线*1|
 |![](media/ef77f5a64c382157fc2dea21ec373fef.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|
 |红色 LED*1|跳线若干|NPN型晶体管(S8050)*1|1kΩ电阻*1|
-|![](media/ebfacf0e05bcd3941fe3b641935756b0.png)||||
-|3Pin 杜邦母单*1||||
+|![](media/ebfacf0e05bcd3941fe3b641935756b0.png)|
+|3Pin 杜邦母单*1|
 
 元件知识：
 
@@ -1005,8 +993,8 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 |![](media/b1265f71184b5d144248ea3e847a18c9.jpeg)|![](media/770714fabf173efb3ef34d9f84d09798.png)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|
 |-|-|-|
 |树莓派Pico板*1|LCD_128X32_DOT*1|树莓派Pico板的扩展板*1|
-|![](media/e615c2849ce15bdfc8e26432004124ec.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|4P 转杜邦线母单10厘米*1|USB 线*1||
+|![](media/e615c2849ce15bdfc8e26432004124ec.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|4P 转杜邦线母单10厘米*1|USB 线*1|
 
 元件知识：
 
@@ -1341,8 +1329,8 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|火焰传感器*1|红色 LED*1|有源蜂鸣器*1|
 |![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/845d05a6108b1662b828610ba9dcb788.png)|![](media/b395b1cd2678f87b3a34dec15659efbc.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
 |面包板*1|220Ω电阻*1|10KΩ电阻*1|跳线若干|USB 线*1|
-|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|||
-|NPN型晶体管(S8050)*1|1kΩ电阻*1|公对母杜邦线若干|||
+|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|
+|NPN型晶体管(S8050)*1|1kΩ电阻*1|公对母杜邦线若干|
 
 元件知识：
 
@@ -1538,8 +1526,8 @@ VCC接单片机电源输出端V/VCC（3.3/5V），GND接单片机G/GND，原始�
 |![](media/20244a3eedd455abdbe6dc69b0ca6b8f.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/2d013e7634507fa3570235454abcd3fc.png)|![](media/09f2e623faf741f16ba9b0390d587567.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|温湿度传感器*1|LCD 128X32 DOT*1|
-|![](media/e615c2849ce15bdfc8e26432004124ec.png)|![](media/ebfacf0e05bcd3941fe3b641935756b0.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|4P 转杜邦线母单10厘米*1|3Pin 杜邦母单*1|USB 线*1||
+|![](media/e615c2849ce15bdfc8e26432004124ec.png)|![](media/ebfacf0e05bcd3941fe3b641935756b0.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|4P 转杜邦线母单10厘米*1|3Pin 杜邦母单*1|USB 线*1|
 
 元件知识：
 
@@ -1645,8 +1633,8 @@ DHT和lcd128_32_io库添加完成后，你可以打开我们提供的代码：
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|超声波传感器*1|公对母杜邦线若干|
 |![](media/e615c2849ce15bdfc8e26432004124ec.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/7eb361d680dfa351f07f8527aeb37abd.png)|
 |4P 转杜邦线母单20厘米*1|220Ω电阻*4|跳线若干|红色LED*4|
-|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|||
-|面包板*1|USB 线*1|||
+|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|面包板*1|USB 线*1|
 
 元件知识：
 
@@ -1793,8 +1781,8 @@ lcd128_32_io库添加完成后，你可以打开我们提供的代码：
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|舵机*1|有源蜂鸣器*1|
 |![](media/fcd187eb009098d691927511606c991b.jpeg)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|
 |薄膜4*4矩阵键盘*1|跳线若干|面包板*1|公对母杜邦线若干|
-|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|NPN型晶体管(S8050)*1|1kΩ电阻*1|USB 线*1||
+|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|NPN型晶体管(S8050)*1|1kΩ电阻*1|USB 线*1|
 
 元件知识：
 
@@ -1832,7 +1820,6 @@ Keypad Door的电路图和接线图：
 
 ![](media/da4ff684cab232f785910863683ff056.png)
 
-Keypad.cpp
 
 ### 项目 31：红外遥控控制声音和LED
 
@@ -1849,8 +1836,8 @@ Keypad.cpp
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|红外接收器 *1|RGB LED*1|220Ω电阻*3|
 |![](media/31ab42dc405244fa383c76b57538a6cb.png)|![](media/d1ea1bb2b2749820cab389d5b85b838b.png)|![](media/a22dac8c5edbe90e867cbb04769d1816.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
 |红外遥控器*1|无源蜂鸣器*1|10KΩ电阻*1|跳线若干|USB 线*1|
-|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)||
-|面包板*1|NPN型晶体管(S8050)*1|1kΩ电阻*1|公对母杜邦线若干||
+|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|
+|面包板*1|NPN型晶体管(S8050)*1|1kΩ电阻*1|公对母杜邦线若干|
 
 元件知识：
 
@@ -1896,11 +1883,10 @@ Keypad.cpp
 
 (注意:在使用前，我们需要将红外遥控器底部的塑料片去掉)
 
-IR.cpp
 
 ### 项目 32：WiFi 测试
 
-.实验简介：
+实验简介：
 
 ESP8266串口WiFi ESP-01模块，它是一款超低功耗的UART-WiFi     透传模块，拥有业内极富竞争力的封装尺寸和超低能耗技术，专为移动设备和物联网应用设计，可将用户的物理设备连接到Wi-Fi     无线网络上，进行互联网或局域网通信，实现联网功能。
 
@@ -1971,7 +1957,8 @@ Arduino搭建Esp8266开发环境
 在Arduino IDE里面进行下载安装：
 
 A.点击“文件”
-→“首选项”，在“附加开发板管理器网址：”框中复制粘贴这个地址：http://arduino.esp8266.com/stable/package_esp8266com_index.json，然后点击“好”保存这个地址。
+→“首选项”，在“附加开发板管理器网址：”框中复制粘贴这个地址：http://arduino.esp8266.com/stable/package_esp8266com_index.json，
+然后点击“好”保存这个地址。
 
 ![](media/2070dd1d46f6190084bba232667e8e0e.png)
 
@@ -2017,11 +2004,11 @@ B.使用“esp8266一键安装arduino板_2.5.0版.exe”，一键安装，此方
 
 实验现象：
 
-特别注意：需要先将项目代码
+特别注意：需要先将项目代码中的用户Wifi名称和用户Wifi密码改成你们自己的Wifi名称和Wifi密码。
 
 ![](media/18a5a8dea6bf0248eb84ed745fa8d39c.png)
 
-中的用户Wifi名称和用户Wifi密码改成你们自己的Wifi名称和Wifi密码。
+
 
 Wifi名称和Wifi密码修改后，确保USB转ESP-01S WIFI模块串口测试扩展板上的拨码开关已经拨到Uart Download
 端，并且也确定USB转ESP-01S WIFI模块串口测试扩展板已经插入电脑的USB口。然后按照前面方法设置ESP8266板型和COM口，IDE右下角会显示对应的ESP8266板型和COM口，再点击![](media/b1feab597beaa43e4293f7cb6d085551.png)将测试代码上传到ESP8266串口WIFI ESP-01模块上，上传成功。（注意：如果上传失败，在板型和COM口没问题下，将USB转ESP-01S WIFI模块串口测试扩展板从电脑的USB口拔下来再次插到电脑的USB口）
@@ -2088,17 +2075,21 @@ ESP8266 代码上传成功后，先将USB转ESP-01S WiFi模块串口测试扩展
 |G|G|G|G|
 |V|5V|V|3V3|
 |S|GP27|S|GP2(S)|
+
 |超声波传感器|树莓派Pico板的扩展板|舵机|树莓派Pico板的扩展板|
+|-|-|-|-|
 |Vcc|5V|红线|3V3|
 |Trig|GP17|棕线|G|
 |Echo|GP16|橙黄线|GP9(S)|
-|Gnd|G|||
-|Wifi 模块|树莓派Pico板的扩展板|||
-|3V3|3V3|||
-|EN/CP|3V3|||
-|TX|RX(GP1)|||
-|RX|TX(GP0)|||
-|GND|GND||||
+|Gnd|G|
+
+|Wifi 模块|树莓派Pico板的扩展板|
+|-|-|
+|3V3|3V3|
+|EN/CP|3V3|
+|TX|RX(GP1)|
+|RX|TX(GP0)|
+|GND|GND|
 
 ![](media/53aa6edabae7e045d9de627e5377e16d.png)
 

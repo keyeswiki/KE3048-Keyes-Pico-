@@ -4,11 +4,11 @@
 
 在开始构建项目之前，你需要首先做一些准备，这是非常重要的，你不能跳过。
 
-1.  安装Thonny(重要)
+### 1.安装Thonny(重要)
 
 Thonny是一个免费、开源的软件平台，体积小，界面简单，操作简单，功能丰富，是一个适合初学者的Python     IDE。在本教程中，我们使用这个IDE在整个过程中开发树莓派Pico。Thonny支持多种操作系统，包括Windows,     Mac OS, Linux。
 
-1.  下载Thonny软件
+**1.下载Thonny软件**
 
 (1)进入软件官网：[<u>https://thonny.org</u>](https://thonny.org)下载Thonny软件，最好下载最新版的，否则可能不支持树莓派
 Pico.
@@ -25,7 +25,7 @@ Pico.
 
 ![](media/bd5823ede2c01d1fa4696438c62aec51.png)
 
-2.  在Windows上安装Thonny软件
+**2.在Windows上安装Thonny软件**
 
 1.  下载后的Thonny图标如下。
 
@@ -69,7 +69,7 @@ Pico.
 
 ![](media/80f35044d91d66f734e36059db35f273.png)
 
-2.  Thonny软件基本配置
+### 2.Thonny软件基本配置
 
 1.  双击Thonny软件的桌面图标，可以看到如下界面，同时还可以进行语言选择(这里选择简体中文)和初始设置。设置完了点击“Let’s     go！”。
 
@@ -91,18 +91,18 @@ Pico.
 
 ![](media/3e08de0701a8c9e6686f3545f33be67d.png)
 
-3.  更新Micropython固件（重要）
+### 3.更新Micropython固件（重要）
 
 要在树莓派Pico板上运行MicroPython程序，我们需要先烧入一个固件到树莓派Pico板中。
 
-1.  为什么我们需要更新固件
+**1.为什么我们需要更新固件**
 
 树莓派Pico板可以用C语言和MicroPython语言编程，并且树莓派Pico板出厂时没有MicroPython固件，使用MicroPython编程之前需要下载MicroPython固件。
 
 注意：MicroPython固件只需要下载一次，当使用MicroPython编程时不需要再次下载。如果你已经下载了用C语言编写的 .uf2
 程序固件，则MicroPython固件将会被覆盖，那下次你使用MicroPython时，你需要按照以下步骤更新树莓派Pico板的固件。
 
-2.  下载Micropython固件
+**2.下载Micropython固件**
 
 方法1：树莓派Pico的官网：[<u>https://www.raspberrypi.com/documentation/microcontrollers/</u>](https://www.raspberrypi.com/documentation/microcontrollers/)
 
@@ -125,7 +125,7 @@ Pico.
 
 ![](media/fe7933eaf8947f37d71b2ee220f43f68.png)
 
-3.  烧入MicroPython固件的步骤
+**3.烧入MicroPython固件的步骤**
 
 ①连接microUSB线一端到你的电脑USB口。
 
@@ -145,20 +145,20 @@ Pico.
 
 ⑤当固件烧入完成后，树莓派Pico板会自动重启。之后，你可以运行Micropython。
 
-四、Thonny软件连接上树莓派Pico板
+### 4.Thonny软件连接上树莓派Pico板
 
 1.打开Thonny软件，点击“运行”并选择“选择解释器…”
 
 ![](media/b3fe23f5d4dda9dd3d9253c2434b7789.png)
 
-3.  选择“Micropython (一般)”或“Micropython (Raspberry Pi     Pico)”均可。如何选择“Micropython(Raspberry Pi Pico)”?
+2.选择“Micropython (一般)”或“Micropython (Raspberry Pi     Pico)”均可。如何选择“Micropython(Raspberry Pi Pico)”?
 如下所示：
 
 ![](media/c746f079db6a1e174371b3e8e123b08c.png)
 
 3.选择“USB-SERIAL (COMx)”，“COMx”的编号在不同的电脑之间可能会有所不同。你只需要确保选择“USB-SERIAL (COMx)”就行。
 
-如何确定你的树莓派Pico板与电脑通信的端口?
+**如何确定你的树莓派Pico板与电脑通信的端口?**
 
 步骤1:当你的树莓派Pico板没有连接到电脑时，打开Thonny软件，点击“运行”，选择“选择解释器...”，弹出对话框，点击“端口”，可以查看当前连接的端口，如下图所示:
 
@@ -178,15 +178,15 @@ Pico.
 
 到目前为止，所有的准备工作都已就绪。
 
-五、测试代码(重要)
+### 5.测试代码(重要)
 
-1.测试Shell命令
+**1.测试Shell命令**
 
 在“Shell”窗口输入“print(Hello World!)”，按“Enter”键。
 
 ![](media/237c688f1fd26050fc66c824bab2351e.png)
 
-2.在线运行代码：
+**2.在线运行代码**
 
 要在线运行树莓派Pico，你需要把树莓派Pico板连接到电脑上。这样就可以使用Thonny软件编译或调试程序。
 
@@ -223,7 +223,7 @@ Pico.
 
 ![](media/780ca09b2d54377ea8f6effc00897d97.png)
 
-3.离线运行代码：
+**3.离线运行代码**
 
 在离线运行时，树莓派Pico板不需要连接电脑和Thonny软件。一旦上电，它就可以运行存储在树莓派Pico板中的main.py程序。
 
@@ -248,22 +248,20 @@ Pico.
 
 ![](media/29b86c444510a311984f20f59b0dea48.png)
 
-4.  选择“Raspberry Pi     Pico”，在新弹出的窗口中输入“main.py”并单击“确认”。
+（4）选择“Raspberry Pi     Pico”，在新弹出的窗口中输入“main.py”并单击“确认”。
 
 ![](media/0e3056c5c3875a0e87fb909ce36c5646.png)
 
 ![](media/2d3e53ef359ac655530856974e2401a2.png)
 
-5.  你可以看到代码已经被上传到树莓派Pico板。
+（5）你可以看到代码已经被上传到树莓派Pico板。
 
 ![](media/8d45642e75bf678789085198bde01511.png)
 
 （6）断开树莓派Pico板的microUSB线，再重新连接，树莓派Pico板上的LED会反复闪烁。
 
-![](media/e12ecf9006915a143134d18d53643ee4.png)
-![](media/6f49241878e04e8ba4edd30fb2714249.png)
+![](media/e12ecf9006915a143134d18d53643ee4.png)![](media/6f49241878e04e8ba4edd30fb2714249.png)
 
-0.5秒
 
 退出离线运行
 
@@ -289,7 +287,7 @@ Pico.
 
 ![](media/2e2bf285eba09bae4d50e4affaddc379.png)
 
-用同样的方法上传main.py
+用同样的方法上传 main.py.
 
 ![](media/3dec40f745ec0103908a7e24dc7d5143.png)
 
@@ -297,10 +295,8 @@ Pico.
 
 断开树莓派Pico板的microUSB线并重新连接，树莓派Pico板上的LED将反复闪烁。
 
-![](media/e12ecf9006915a143134d18d53643ee4.png)
-![](media/6f49241878e04e8ba4edd30fb2714249.png)
+![](media/e12ecf9006915a143134d18d53643ee4.png)![](media/6f49241878e04e8ba4edd30fb2714249.png)
 
-0.5秒
 
 注意:
 
@@ -308,33 +304,33 @@ Pico.
 
 ![](media/37adb2c653f32aff1430d84b57ef1420.png)
 
-六、Thonny常见的操作
+### 6.Thonny常见的操作
 
-上传代码至Raspberry Pi Pico
+**上传代码至Raspberry Pi Pico**
 
 在Project 01：Hello World文件夹中，鼠标右键单击选中Project_01_HelloWorld.py，选择“上载到/”上传代码到Raspberry Pi Pico的根目录。
 
 ![](media/95686a19321bb411ab4a5b6ba078c997.png)
 
-下载代码至电脑
+**下载代码至电脑**
 
 在“Raspberry Pi Pico”中，鼠标右键单击选中Project_01_HelloWorld.py，选择“下载到/”将代码下载到你的电脑。
 
 ![](media/5360cc2e106c0cb14bb2da87e53c2f68.png)
 
-删除Raspberry Pi Pico根目录中的文件
+**删除Raspberry Pi Pico根目录中的文件**
 
 在“Raspberry Pi Pico”中，鼠标右键单击选中Project_01_HelloWorld.py，选择“删除”，从Raspberry Pi Pico根目录中删除Project_01_Hello World.py。
 
 ![](media/44eef0acff104423cb7d4afeade6e92d.png)
 
-删除电脑目录中的文件
+**删除电脑目录中的文件**
 
 在Project 01：Hello World文件夹中，鼠标右键单击选中Project_01_HelloWorld.py，选择“移动到回收站”，即可从Project 01：Hello World文件夹中删除。
 
 ![](media/70f40ec3fe52a7f1e27728f26b3ae763.png)
 
-创建和保存代码
+**创建和保存代码**
 
 （1）单击 “文件”→“新文件” 创建并编写代码。
 
@@ -348,17 +344,17 @@ Pico.
 
 ![](media/29b86c444510a311984f20f59b0dea48.png)
 
-6.  选择“Raspberry Pi Pico”，在新弹出的窗口中输入“main.py”并单击“确认”。
+（4）选择“Raspberry Pi Pico”，在新弹出的窗口中输入“main.py”并单击“确认”。
 
 ![](media/0e3056c5c3875a0e87fb909ce36c5646.png)
 
 ![](media/2d3e53ef359ac655530856974e2401a2.png)
 
-7.  你可以看到代码已经被上传到Raspberry Pi Pico。
+（5）你可以看到代码已经被上传到Raspberry Pi Pico。
 
 ![](media/8d45642e75bf678789085198bde01511.png)
 
-⑥单击![](media/abd47da3d3d7e2e2acd2d8fa46397c95.png)“当前运行脚本”,树莓派Pico板上的LED会周期性闪烁。
+（6）单击![](media/abd47da3d3d7e2e2acd2d8fa46397c95.png)“当前运行脚本”,树莓派Pico板上的LED会周期性闪烁。
 
 ![](media/009ff6bec53ab149447bdd0d708fc890.png)
 
@@ -377,7 +373,7 @@ Pico.
 
 2.项目元件：
 
-|![](media/8ea81d60b8e2132c358041235490b7d5.jpeg)|![](media/3bdcc62cfa661d2b860a76e28537e21e.png)|
+|![](media/2db038cb38e0beabf2f9e14043d23a6f.jpeg)|![](media/3bdcc62cfa661d2b860a76e28537e21e.png)|
 |-|-|
 |树莓派Pico板*1|USB 线*1|
 
@@ -434,7 +430,7 @@ Pico.
 
 2.项目元件：
 
-|![](media/8ea81d60b8e2132c358041235490b7d5.jpeg)|![](media/3bdcc62cfa661d2b860a76e28537e21e.png)|
+|![](media/2db038cb38e0beabf2f9e14043d23a6f.jpeg)|![](media/3bdcc62cfa661d2b860a76e28537e21e.png)|
 |-|-|
 |树莓派Pico板*1|USB 线*1|
 
@@ -470,10 +466,8 @@ Pico.
 
 ![](media/68f650b2ac69c4f4cc8b088a355a7d35.png)
 
-![](media/e12ecf9006915a143134d18d53643ee4.png)
-![](media/6f49241878e04e8ba4edd30fb2714249.png)
+![](media/e12ecf9006915a143134d18d53643ee4.png)![](media/6f49241878e04e8ba4edd30fb2714249.png)
 
-0.5秒
 
 注意：这是在线运行的代码。如果你断开USB线，重新启动“Raspberry Pi Pico”，树莓派Pico板上的LED停止闪烁。在Thonny软件“Shell”窗口将显示如下信息：
 
@@ -489,7 +483,7 @@ Pico.
 
 ![](media/bfa21cca01279baeb0bee57e43a7a8bb.png)
 
-用同样的方法上传main.py
+用同样的方法上传 main.py.
 
 ![](media/248fb7bcb11c59053f6dff467bf000f1.png)
 
@@ -497,10 +491,8 @@ Pico.
 
 断开树莓派Pico板上的USB线并重新连接，树莓派Pico板的LED会反复闪烁。
 
-![](media/e12ecf9006915a143134d18d53643ee4.png)
-![](media/6f49241878e04e8ba4edd30fb2714249.png)
+![](media/e12ecf9006915a143134d18d53643ee4.png)![](media/6f49241878e04e8ba4edd30fb2714249.png)
 
-0.5秒
 
 注意：这里的代码是离线运行的。如果你想停止离线运行并且在“Shell”窗口显示对应信息，只需单击Thonny软件中的![](media/27451c8a9c13e29d02bc0f5831cfaf1f.png)“停止/启动后端进程”。
 
@@ -517,14 +509,14 @@ Pico.
 |![](media/6046d0c7d3a11a080a2de23b1969804e.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|公对母杜邦线若干|USB 线*1|
-|![](media/7eb361d680dfa351f07f8527aeb37abd.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)||
-|红色LED*1|220Ω电阻*1|面包板*1||
+|![](media/7eb361d680dfa351f07f8527aeb37abd.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|
+|红色LED*1|220Ω电阻*1|面包板*1|
 
 3.  元件知识：
 
 （1）LED:
 
-![](media/081141eed6146deed2bfbd8e55a8465b.jpeg)
+![](media/7eb361d680dfa351f07f8527aeb37abd.png)
 
 LED是一种被称为“发光二极管”的半导体，是一种由半导体材料(硅、硒、锗等)制成的电子器件。它有正极和负极。短腿为负极，接GND，长腿为正极，接3.3V或5V。
 
@@ -655,10 +647,8 @@ I = U / R = 3 V / 10 KΩ= 0.0003A= 0.3mA。
 
 ![](media/66f948b4a86f73bf9f3efc4912585878.png)
 
-![](media/77dec960e108229b6d97b4af9a2db902.png)
-![](media/2dcc6a55b77b4175b5175f717eb196c3.png)
+![](media/77dec960e108229b6d97b4af9a2db902.png)![](media/2dcc6a55b77b4175b5175f717eb196c3.png)
 
-0.5秒
 
 注意：这是在线运行的代码。如果断开USB线，重新启动“Raspberry Pi Pico”，LED停止闪烁。在Thonny软件的“Shell”窗口将显示如下信息：
 
@@ -674,7 +664,7 @@ I = U / R = 3 V / 10 KΩ= 0.0003A= 0.3mA。
 
 ![](media/4c417c530505c8cd8ff08d8293a8e887.png)
 
-用同样的方法上传main.py
+用同样的方法上传 main.py
 
 ![](media/cb3207aed5ee3d482ee8ca6ff4522a94.png)
 
@@ -682,10 +672,8 @@ I = U / R = 3 V / 10 KΩ= 0.0003A= 0.3mA。
 
 断开树莓派Pico板上的USB线并重新连接，电路中的LED会反复闪烁。
 
-![](media/77dec960e108229b6d97b4af9a2db902.png)
-![](media/2dcc6a55b77b4175b5175f717eb196c3.png)
+![](media/77dec960e108229b6d97b4af9a2db902.png)![](media/2dcc6a55b77b4175b5175f717eb196c3.png)
 
-0.5秒
 
 注意：这里的代码是离线运行的。如果你想停止离线运行并且在“Shell”窗口显示对应信息，只需单击Thonny软件中的![](media/27451c8a9c13e29d02bc0f5831cfaf1f.png)“停止/重启后端进程”。
 
@@ -702,8 +690,8 @@ I = U / R = 3 V / 10 KΩ= 0.0003A= 0.3mA。
 |![](media/6046d0c7d3a11a080a2de23b1969804e.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|公对母杜邦线若干|USB 线*1|
-|![](media/7eb361d680dfa351f07f8527aeb37abd.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)||
-|红色LED*1|220Ω电阻*1|面包板*1||
+|![](media/7eb361d680dfa351f07f8527aeb37abd.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|
+|红色LED*1|220Ω电阻*1|面包板*1|
 
 3.元件知识：
 
@@ -758,8 +746,7 @@ PWM占空比越长，输出功率越高。既然我们了解了这种关系，�
 
 ![](media/22261aaf04bc71e3d2bab4f220c3672a.png)
 
-![](media/e4789bf063f7fdca158b7a87011a02de.png)
-![](media/3673c95868f245ee28365de8e51d2ced.png)
+![](media/e4789bf063f7fdca158b7a87011a02de.png)![](media/3673c95868f245ee28365de8e51d2ced.png)
 
 ### 项目 05：交通灯
 
@@ -815,8 +802,8 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 |![](media/b18fe281156b29c44796f72222718d58.jpeg)|![](media/03091fc80bb79b974846932ee4dfeb49.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/f1a86fc81ab4b043263ce7e01e14d470.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|公对母杜邦线若干|RGB LED*1|
-|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|220Ω电阻*3|面包板*1|USB 线*1||
+|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|220Ω电阻*3|面包板*1|USB 线*1|
 
 3. 元件知识：
 
@@ -934,8 +921,8 @@ RGB LED最长引脚(共阴极)连接GND。
 |![](media/b18fe281156b29c44796f72222718d58.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/75e38d601750a4707369bc73d8028063.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|公对母杜邦线若干|一位数码管*1|
-|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|220Ω电阻*8|面包板*1|USB 线*1||
+|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|220Ω电阻*8|面包板*1|USB 线*1|
 
 3. 元件知识：
 
@@ -995,8 +982,8 @@ RGB LED最长引脚(共阴极)连接GND。
 |![](media/3494ab155507e129f563102efb9faebb.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/ee7a4ecd35ef268149e31fb9d62c8227.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|220Ω 电阻*8|四位数码管*1|
-|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|面包板*1|公对母杜邦线若干|USB 线*1||
+|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|面包板*1|公对母杜邦线若干|USB 线*1|
 
 3.  元件知识：
 
@@ -1052,8 +1039,8 @@ RGB LED最长引脚(共阴极)连接GND。
 |![](media/b18fe281156b29c44796f72222718d58.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/d226a1f3c801ac78321f0692143c853e.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|8*8点阵屏*1|USB 线*1|
-|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)||
-|公对母杜邦线若干|220Ω 电阻*8|面包板*1||
+|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|
+|公对母杜邦线若干|220Ω 电阻*8|面包板*1|
 
 3.  元件知识：
 
@@ -1118,10 +1105,9 @@ RGB LED最长引脚(共阴极)连接GND。
 
 ![](media/858b189f06ad68afe051b15043b2affd.png)
 
-引脚说明：
-
-|13引脚OE|是一个输出使能引脚，用于确保锁存器的数据是否输入到Q0-Q7引脚。在低电平时，不输出高电平。在本实验中，我们直接连接GND，保持低电平输出数据。|
+|引脚|说明|
 |-|-|
+|13引脚OE|是一个输出使能引脚，用于确保锁存器的数据是否输入到Q0-Q7引脚。在低电平时，不输出高电平。在本实验中，我们直接连接GND，保持低电平输出数据。|
 |14引脚SI|这是74HC595接收数据的引脚，即串行数据输入端，一次只能输入一位，那么连续输入8次，就可以组成一个字节了。|
 |10引脚SCLR|一个初始化存储寄存器管脚的管脚。在低电平时初始化内部存储寄存器。在这个实验中，我们连接VCC以保持高水平。|
 |11引脚SCK|移位寄存器的时钟引脚，上升沿时，移位寄存器中的数据整体后移，并接收新的数据输入|
@@ -1135,8 +1121,7 @@ RGB LED最长引脚(共阴极)连接GND。
 
 注意：需要注意74HC595N芯片插入的方向
 
-![](media/ec1ecffbdf054501b67abeeb96917e73.png)
-![](media/5a0de137092d094f6007098ac141586a.png)
+![](media/ec1ecffbdf054501b67abeeb96917e73.png)![](media/5a0de137092d094f6007098ac141586a.png)
 
 ![](media/c96c92db4125b2cc518a0ed5f72e33f9.png)
 
@@ -1191,11 +1176,13 @@ RGB LED最长引脚(共阴极)连接GND。
 ![](media/9197d4aff9356c585b7ef68e33a6881d.png)
 
 晶体管:
-由于蜂鸣器需要很大的电流，ESP32输出能力的GPIO不能满足要求，这里需要一个NPN型晶体管来放大电流。晶体管，全称:半导体晶体管，是一种控制电流的半导体器件。晶体管可以用来放大微弱信号，也可以用作开关。它有三个电极(pin)：基极(b)，集电极(c)和发射极(e)。当电流通过“be”之间时，“ce”将允许几倍的电流通过(晶体管放大)，此时，晶体管在放大区工作。当“be”之间的电流超过某个值时，“ce”将不再允许电流增加，此时晶体管工作在饱和区。晶体管有两种类型如下所示：PNP和NPN
+由于蜂鸣器需要很大的电流，ESP32输出能力的GPIO不能满足要求，这里需要一个NPN型晶体管来放大电流。晶体管，全称:半导体晶体管，是一种控制电流的半导体器件。晶体管可以用来放大微弱信号，也可以用作开关。它有三个电极(pin)：基极(b)，集电极(c)和发射极(e)。当电流通过“be”之间时，“ce”将允许几倍的电流通过(晶体管放大)，此时，晶体管在放大区工作。当“be”之间的电流超过某个值时，“ce”将不再允许电流增加，此时晶体管工作在饱和区。
+
+晶体管有两种类型如下所示：PNP晶体管 NPN晶体管
 
 ![](media/02dad9f2fcac0d7bfe4cc135d2301aa6.png)
 
-PNP晶体管 NPN晶体管
+
 
 在我们的套件中，PNP晶体管标记为8550,NPN晶体管标记为8050。
 
@@ -1310,13 +1297,16 @@ PNP晶体管 NPN晶体管
 
 一按下按键电路就通啦，但是松开之后就又断了。可是为什么按下才通电呢？这得从按键的内部构造说起。没按下之前，电流从按键的一端过不去另一端；按下的时候，按键内部的金属片把两边连接起来让电流通过。
 
-按键内部结构如图：![](media/d2a204e61c768f18924150db58aee093.png)，未按下按键之前，1、2就是导通的，3、4也是导通的，但是1、3或1、4或2、3或2、4是断开（不通）的；只有按下按键时，1、3或1、4或2、3或2、4才是导通的。
+按键内部结构如图：![](media/d2a204e61c768f18924150db58aee093.png)
+
+未按下按键之前，1、2就是导通的，3、4也是导通的，但是1、3或1、4或2、3或2、4是断开（不通）的；只有按下按键时，1、3或1、4或2、3或2、4才是导通的。
 
 在设计电路时，按键开关是最常用的一种元件。
 
-按键的原理图:     
-![](media/5e42fde9876f9be810d85a7fb8b331f7.png)
-![](media/8677548f9e756281629430d66ba3a460.png)  
+按键的原理图:
+
+![](media/5e42fde9876f9be810d85a7fb8b331f7.png)![](media/8677548f9e756281629430d66ba3a460.png)
+
 什么是按键抖动？
 
 我们想象的开关电路是“按下按键-立刻导通”“再次按下-立刻断开”，而实际上并非如此。
@@ -1387,10 +1377,10 @@ PNP晶体管 NPN晶体管
 |![](media/222aee34a428755aaf97b711ded3f09a.jpeg)|![](media/03091fc80bb79b974846932ee4dfeb49.png)|![](media/36f15610f430e5d5138f4e4fb721c40f.png)|![](media/ef77f5a64c382157fc2dea21ec373fef.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|倾斜开关*1|红色 LED*4|
-|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/845d05a6108b1662b828610ba9dcb788.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|面包板*1|220Ω电阻*4|USB 线*1||
-|![](media/da8a2a9d15baf7280966f3fdbb025a8c.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)||
-|10KΩ电阻*1|跳线若干|公对母杜邦线若干||
+|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/845d05a6108b1662b828610ba9dcb788.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|面包板*1|220Ω电阻*4|USB 线*1|
+|![](media/da8a2a9d15baf7280966f3fdbb025a8c.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|
+|10KΩ电阻*1|跳线若干|公对母杜邦线若干|
 
 3.元件知识：
 
@@ -1454,8 +1444,8 @@ PNP晶体管 NPN晶体管
 |面包板*1|公对母杜邦线若干|220Ω电阻*1|USB 线*1|
 |![](media/ef77f5a64c382157fc2dea21ec373fef.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|
 |红色 LED*1|跳线若干|NPN型晶体管(S8050)*1|1kΩ电阻*1|
-|![](media/ebfacf0e05bcd3941fe3b641935756b0.png)||||
-|3Pin 杜邦母单*1||||
+|![](media/ebfacf0e05bcd3941fe3b641935756b0.png)|
+|3Pin 杜邦母单*1|
 
 3.  元件知识：
 
@@ -1945,8 +1935,8 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|火焰传感器*1|红色 LED*1|有源蜂鸣器*1|
 |![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/845d05a6108b1662b828610ba9dcb788.png)|![](media/b395b1cd2678f87b3a34dec15659efbc.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
 |面包板*1|220Ω电阻*1|10KΩ电阻*1|跳线若干|USB 线*1|
-|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|||
-|NPN型晶体管(S8050)*1|1kΩ电阻*1|公对母杜邦线若干|||
+|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|
+|NPN型晶体管(S8050)*1|1kΩ电阻*1|公对母杜邦线若干|
 
 3.  元件知识：
 
@@ -1993,7 +1983,11 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 
 ![](media/897914ede2a0a221bff1da80d7ead221.png)
 
-6.  项目代码：（注意：![](media/40a3ea572836945268b22dfc0cce29c3.png)代码中的阀值500可以根据实际情况自己重新设置）
+6.  项目代码：
+
+（注意：代码中的阀值500可以根据实际情况自己重新设置）
+
+![](media/40a3ea572836945268b22dfc0cce29c3.png)
 
 本项目中使用的代码保存在文件夹“3. Python 教程\1. Windows 系统\2.
 项目课程”中。你可以把代码移到任何地方。例如，我们将“2.
@@ -2383,8 +2377,8 @@ HC-SR04超声波传感器是一种非常实惠的距离传感器，主要用于�
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|超声波传感器*1|公对母杜邦线若干|
 |![](media/e615c2849ce15bdfc8e26432004124ec.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/7eb361d680dfa351f07f8527aeb37abd.png)|
 |4P 转杜邦线母单20厘米*1|220Ω电阻*4|跳线若干|红色LED*4|
-|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|||
-|面包板*1|USB 线*1|||
+|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|面包板*1|USB 线*1|
 
 3.  元件知识：
 
@@ -2585,8 +2579,8 @@ T1，T2是开尔文温度(绝对温度)，开尔文温度=273.15     +摄氏温�
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|舵机*1|有源蜂鸣器*1|
 |![](media/fcd187eb009098d691927511606c991b.jpeg)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|
 |薄膜4*4矩阵键盘*1|跳线若干|面包板*1|公对母杜邦线若干|
-|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|NPN型晶体管(S8050)*1|1kΩ电阻*1|USB 线*1||
+|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|NPN型晶体管(S8050)*1|1kΩ电阻*1|USB 线*1|
 
 3.  元件知识：
 
@@ -2679,8 +2673,8 @@ T1，T2是开尔文温度(绝对温度)，开尔文温度=273.15     +摄氏温�
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|红外接收器 *1|RGB LED*1|220Ω电阻*3|
 |![](media/31ab42dc405244fa383c76b57538a6cb.png)|![](media/d1ea1bb2b2749820cab389d5b85b838b.png)|![](media/a22dac8c5edbe90e867cbb04769d1816.png)|![](media/e9a8d050105397bb183512fb4ffdd2f6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
 |红外遥控器*1|无源蜂鸣器*1|10KΩ电阻*1|跳线若干|USB 线*1|
-|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)||
-|面包板*1|NPN型晶体管(S8050)*1|1kΩ电阻*1|公对母杜邦线若干||
+|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/9197d4aff9356c585b7ef68e33a6881d.png)|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|
+|面包板*1|NPN型晶体管(S8050)*1|1kΩ电阻*1|公对母杜邦线若干|
 
 3.  元件知识：
 
