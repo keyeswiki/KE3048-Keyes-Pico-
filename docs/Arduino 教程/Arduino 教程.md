@@ -2375,7 +2375,7 @@ void moveAngle(bool dir, int angle, byte ms){
 
 继电器原理图：
 
-![](media/be1c90d2b52fc2489590e3f702a087bf.emf)
+![](media/be1c90d2b52fc2489590e3f702a087bf.jpg)
 
 项目接线图：
 
