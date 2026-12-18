@@ -1,8 +1,8 @@
 # Arduino 教程
 
-## Arduino软件安装，安装Pico开发板及上传Pico固件
+[Arduino教程资料点此处下载](./arduino.7z)。
 
-1.安装Windows驱动程序
+## 1.安装Windows驱动程序
 
 ![](media/6cf6312dc7c7db27794b54d58a8bf80c.png)
 
@@ -129,11 +129,10 @@ F - 用于从板接收串行数据并将串行数据发送到板的串行监视
 
 2.  有时在使用时，Raspberry Pi     Pico可能会由于代码丢失固件而无法工作。此时，你可以如上所述步骤上传Raspberry     Pi Pico的固件。
 
-2.  安装MAC驱动程序
+## 2.  安装MAC驱动程序
 
 ![](media/a6fc83596009c574d8e29ef383748549.png)
 
-### 2.1.下载安装Arduino IDE: 
 
 ![](media/5d58d3cf67b308423ddb9f286f6cb697.png)
 
@@ -171,6 +170,32 @@ F - 用于从板接收串行数据并将串行数据发送到板的串行监视
 
 ![](media/4984d5958eb182fabaa9927a95e77b24.png)
 
+```cpp
+//*************************************************************************************
+/*
+ * 文件名 : Hello World
+ * 描述 : 输入字母R，串口显示“Hello World”.
+ * 作者 : www.keyes-robot.com
+*/
+char val;// 定义变量“val”
+void setup()
+{
+Serial.begin(115200);// 设置波特率为115200
+}
+void loop()
+{
+  if (Serial.available() > 0) {
+    val=Serial.read();// 读取并赋值给变量val
+    if(val=='R')// 检查输入的字母“R”
+    {  // 如果是这样的话,    
+     Serial.println("Hello World!");// 显示“Hello World !”.
+    }
+  }
+}
+//*************************************************************************************
+```
+
+
 单击![](media/b0d41283bf5ae66d2d5ab45db15331ba.png)将项目代码上传到树莓派Pico板。
 
 ![](media/7553cbc6e5cf1a09daa27a89a801265e.png)
@@ -206,6 +231,32 @@ F - 用于从板接收串行数据并将串行数据发送到板的串行监视
 单击“工具”，确认板型和端口如下所示：
 
 ![](media/c85f2c2f16853a3b05edbe7b397e7cd5.png)
+
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 板载灯闪烁
+ * 描述 : 使led闪烁.
+ * 作者 : www.keyes-robot.com
+*/
+#define LED_BUILTIN 25
+
+// 复位或单板上电时，设置功能运行一次
+void setup() {
+  // 初始化数字引脚LED_BUILTIN作为输出.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// 循环函数会一直循环下去
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);   // 打开LED (HIGH为高电平)
+  delay(1000);                       // 延时1秒
+  digitalWrite(LED_BUILTIN, LOW);    // 关闭LED(LOW为低电平)
+  delay(1000);                       // 延时1秒
+}
+//*************************************************************************************
+```
+
 
 单击![](media/b0d41283bf5ae66d2d5ab45db15331ba.png)将项目代码上传到树莓派Pico板。
 
@@ -355,6 +406,32 @@ I = U / R = 3 V / 10 KΩ= 0.0003A= 0.3mA。
 
 ![](media/00cb510e12256d8cbbf96ffeb133d297.png)
 
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 外接灯闪烁
+ * 描述 : 使led闪烁.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_LED   16   //定义led引脚
+
+// 复位或单板上电时，设置功能运行一次
+void setup() {
+  // 初始化数字引脚LED作为输出.
+  pinMode(PIN_LED, OUTPUT);
+}
+
+// 循环函数会一直循环下去
+void loop() {
+  digitalWrite(PIN_LED, HIGH);   // 打开LED (HIGH为高电平)
+  delay(500);                       // 延时0.5秒
+  digitalWrite(PIN_LED, LOW);    // 关闭LED (LOW为低电平)
+  delay(500);                       // 延时0.5秒
+}
+//*************************************************************************************
+```
+
+
 单击![](media/b0d41283bf5ae66d2d5ab45db15331ba.png)将项目代码上传到树莓派Pico板。
 
 ![](media/35ab4cd24eb4f4d961355e5fc5622421.png)
@@ -423,6 +500,33 @@ PWM占空比越长，输出功率越高。既然我们了解了这种关系，�
 
 ![](media/b110280fc60554d048620586f785186e.png)
 
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 呼吸灯
+ * 描述 : 让led灯像呼吸一样忽隐忽现.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_LED   16   //定义led引脚
+
+void setup() {
+  pinMode(PIN_LED, OUTPUT);
+}
+
+void loop() {
+  for (int i = 0; i < 255; i++) { //使LED逐渐点亮
+    analogWrite(PIN_LED, i);
+    delay(5);
+  }
+  for (int i = 255; i > -1; i--) {  //使LED逐渐熄灭
+    analogWrite(PIN_LED, i);
+    delay(5);
+  }
+}
+//*************************************************************************************
+```
+
+
 单击![](media/b0d41283bf5ae66d2d5ab45db15331ba.png)将项目代码上传到树莓派Pico板。
 
 ![](media/8fccaff28e5cc2d55449fc34fbc25fec.png)
@@ -457,6 +561,42 @@ PWM占空比越长，输出功率越高。既然我们了解了这种关系，�
 
 项目代码：
 
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 交通灯
+ * 描述 : 模拟交通灯.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_LED_RED   16   //定义红色led引脚
+#define PIN_LED_YELLOW   17   //定义黄色led引脚
+#define PIN_LED_GREEN  18   //定义绿色led引脚
+
+void setup() {
+  pinMode(PIN_LED_RED, OUTPUT);
+  pinMode(PIN_LED_YELLOW, OUTPUT);
+  pinMode(PIN_LED_GREEN, OUTPUT);
+}
+
+void loop() {
+digitalWrite(PIN_LED_GREEN, HIGH);// 点亮绿色led
+delay(5000);// 延时5秒
+digitalWrite(PIN_LED_GREEN, LOW); // 关闭绿色led
+for(int i=0;i<3;i++)// 闪烁3次.
+{
+delay(500);// 延时0.5秒
+digitalWrite(PIN_LED_YELLOW, HIGH);// 点亮黄色led灯
+delay(500);// 延时0.5秒
+digitalWrite(PIN_LED_YELLOW, LOW);// 关闭黄色led灯
+} 
+delay(500);// 延时0.5秒
+digitalWrite(PIN_LED_RED, HIGH);// 点亮红色led灯
+delay(5000);// 延时 5 秒
+digitalWrite(PIN_LED_RED, LOW);// 关闭红色led灯
+}
+//*************************************************************************************
+```
+
 项目现象：
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：1.首先，绿灯会亮5秒，然后熄灭；2.其次，黄灯会闪烁3次，然后熄灭；3.然后，红灯会亮5秒，然后熄灭；4.继续运行上述1-3个步骤。
@@ -474,8 +614,8 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 |![](media/b18fe281156b29c44796f72222718d58.jpeg)|![](media/6092b6a258930909aa3e098283b36c87.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/f1a86fc81ab4b043263ce7e01e14d470.png)|
 |-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|公对母杜邦线若干|RGB LED*1|
-|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|220Ω电阻*3|面包板*1|USB 线*1|-|
+|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|220Ω电阻*3|面包板*1|USB 线*1|
 
 元件知识：
 
@@ -497,6 +637,37 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 项目代码：
 
 我们需要创建三个PWM通道，并使用随机占空比来使RGB LED亮随机颜色灯。
+
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : RGB
+ * 描述 : 使用RGBLED显示随机颜色.
+ * 作者 : www.keyes-robot.com
+*/
+int ledPins[] = {18, 17, 16};    //定义红，绿，蓝led引脚
+int red, green, blue;
+void setup() {
+  for (int i = 0; i < 3; i++) {   //设置pwm通道，1KHz,8bit
+    pinMode(ledPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  red = random(0, 255);
+  green = random(0, 255);
+  blue = random(0, 255);
+  setColor(red, green, blue);
+  delay(1000);
+}
+
+void setColor(byte r, byte g, byte b) {
+  analogWrite(ledPins[0], 255-r); //共阴极LED，高电平点亮LED.
+  analogWrite(ledPins[1], 255-g);
+  analogWrite(ledPins[2], 255-b);
+}
+//*************************************************************************************
+```
 
 项目现象：
 
@@ -528,6 +699,38 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 \#1，然后关闭它。然后打开LED
 \#2，然后关闭…并对所有10个LED重复同样的操作，直到最后一个LED关闭。这一过程反复进行，以实现流水的“运动”。
 
+```cpp
+//**********************************************************************
+/* 
+ * 文件名  : 流水灯
+ * 描述 : 用10个led来展示流动的灯.
+ * 作者 : www.keyes-robot.com
+*/
+byte ledPins[] = {16, 17, 18, 19, 20, 21, 22, 26, 27, 28};
+int ledCounts;
+
+void setup() {
+  ledCounts = sizeof(ledPins);
+  for (int i = 0; i < ledCounts; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int i = 0; i < ledCounts; i++) {
+    digitalWrite(ledPins[i], HIGH);
+    delay(100);
+    digitalWrite(ledPins[i], LOW);
+  }
+  for (int i = ledCounts - 1; i > -1; i--) {
+    digitalWrite(ledPins[i], HIGH);
+    delay(100);
+    digitalWrite(ledPins[i], LOW);
+  }
+}
+//**********************************************************************
+```
+
 项目现象：
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：10个LED将从左到右点亮，然后从右到左返回。
@@ -545,8 +748,8 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 |![](media/b18fe281156b29c44796f72222718d58.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/3ac518b4caa5086041545c60c7a6a2d1.png)|![](media/75e38d601750a4707369bc73d8028063.png)|
 |-|-|-|-|
 |树莓派Pico板*1|树莓派Pico板的扩展板*1|公对母杜邦线若干|一位数码管*1|
-|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)||
-|220Ω电阻*8|面包板*1|USB 线*1|-|
+|![](media/098a2730d0b0a2a4b2079e0fc87fd38b.png)|![](media/e380dd26e4825be9a768973802a55fe6.png)|![](media/7dcbd02995be3c142b2f97df7f7c03ce.png)|
+|220Ω电阻*8|面包板*1|USB 线*1|
 
  元件知识：
 
@@ -575,6 +778,166 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 项目代码：
 
 数字显示分7段，小数点显示分1段。当显示某些数字时，相应的段将被点亮。例如，当显示数字1时，b和c段将被打开。
+
+```cpp
+//**********************************************************************
+/* 
+ * 文件名 : 一位数码管
+ * 描述 : 一位数字管显示数字从9到0.
+ * 作者 : www.keyes-robot.com
+*/
+// 设置每个段的IO引脚
+int a=17; // a段的数字引脚GP17
+int b=16; // b段的数字引脚GP16
+int c=14; // c段的数字引脚GP14
+int d=13; // d段的数字引脚GP13
+int e=12; // e段的数字引脚GP12
+int f=18; // f段的数字引脚GP18
+int g=19; // g段的数字引脚GP19
+int dp=15; // dp段的数字引脚GP15
+void digital_0(void) // 显示数字0
+{
+digitalWrite(a,HIGH);
+digitalWrite(b,HIGH);
+digitalWrite(c,HIGH);
+digitalWrite(d,HIGH);
+digitalWrite(e,HIGH);
+digitalWrite(f,HIGH);
+digitalWrite(g,LOW);
+digitalWrite(dp,LOW);
+}
+void digital_1(void) // 显示数字1
+{
+digitalWrite(a,LOW);
+digitalWrite(b,HIGH);
+digitalWrite(c,HIGH);
+digitalWrite(d,LOW);
+digitalWrite(e,LOW);
+digitalWrite(f,LOW);
+digitalWrite(g,LOW);
+digitalWrite(dp,LOW);
+}
+void digital_2(void) // 显示数字2
+{
+digitalWrite(a,HIGH);
+digitalWrite(b,HIGH);
+digitalWrite(c,LOW);
+digitalWrite(d,HIGH);
+digitalWrite(e,HIGH);
+digitalWrite(f,LOW);
+digitalWrite(g,HIGH);
+digitalWrite(dp,LOW);
+}
+void digital_3(void) // 显示数字3
+{
+digitalWrite(a,HIGH);
+digitalWrite(b,HIGH);
+digitalWrite(c,HIGH);
+digitalWrite(d,HIGH);
+digitalWrite(f,LOW);
+digitalWrite(e,LOW);
+digitalWrite(dp,LOW);
+digitalWrite(g,HIGH);
+}
+void digital_4(void) // 显示数字4
+{
+digitalWrite(a,LOW);
+digitalWrite(b,HIGH);
+digitalWrite(c,HIGH);
+digitalWrite(d,LOW);
+digitalWrite(e,LOW);
+digitalWrite(f,HIGH);
+digitalWrite(g,HIGH);
+digitalWrite(dp,LOW);
+}
+void digital_5(void) // 显示数字5
+{
+digitalWrite(a,HIGH);
+digitalWrite(b,LOW);
+digitalWrite(c,HIGH);
+digitalWrite(d,HIGH);
+digitalWrite(e,LOW);
+digitalWrite(f,HIGH);
+digitalWrite(g,HIGH);
+digitalWrite(dp,LOW);
+}
+void digital_6(void) // 显示数字 6
+{
+digitalWrite(a,HIGH);
+digitalWrite(b,LOW);
+digitalWrite(c,HIGH);
+digitalWrite(d,HIGH);
+digitalWrite(e,HIGH);
+digitalWrite(f,HIGH);
+digitalWrite(g,HIGH);
+digitalWrite(dp,LOW);
+}
+void digital_7(void) // 显示数字 7
+{
+digitalWrite(a,HIGH);
+digitalWrite(b,HIGH);
+digitalWrite(c,HIGH);
+digitalWrite(d,LOW);
+digitalWrite(e,LOW);
+digitalWrite(f,LOW);
+digitalWrite(g,LOW);
+digitalWrite(dp,LOW);
+}
+void digital_8(void) // 显示数字 8
+{
+digitalWrite(a,HIGH);
+digitalWrite(b,HIGH);
+digitalWrite(c,HIGH);
+digitalWrite(d,HIGH);
+digitalWrite(e,HIGH);
+digitalWrite(f,HIGH);
+digitalWrite(g,HIGH);
+digitalWrite(dp,LOW);
+}
+void digital_9(void) // 显示数字 9
+{
+digitalWrite(a,HIGH);
+digitalWrite(b,HIGH);
+digitalWrite(c,HIGH);
+digitalWrite(d,HIGH);
+digitalWrite(e,LOW);
+digitalWrite(f,HIGH);
+digitalWrite(g,HIGH);
+digitalWrite(dp,LOW);
+}
+void setup()
+{
+int i;// 声明一个变量
+for(i=12;i<=19;i++)
+pinMode(i,OUTPUT);// 设置PIN 12-19为输出
+}
+void loop()
+{
+while(1)
+{
+digital_9();// 显示数字 9
+delay(1000); // 延时1秒
+digital_8();// 显示数字 8
+delay(1000); // 延时1秒
+digital_7();// 显示数字 7
+delay(1000); // 延时1秒
+digital_6();// 显示数字 6
+delay(1000); // 延时1秒
+digital_5();// 显示数字 5
+delay(1000); // 延时1秒
+digital_4();// 显示数字 4
+delay(1000); 
+digital_3();// 显示数字 3
+delay(1000); 
+digital_2();// 显示数字 2
+delay(1000); 
+digital_1();// 显示数字 1
+delay(1000); 
+digital_0();// 显示数字 0
+delay(1000);
+}}
+//**********************************************************************
+```
 
 项目现象：
 
@@ -616,6 +979,156 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 
 ![](media/c4bb871135269a61e7341e7a5360b70d.png)
 
+项目代码：
+
+```cpp
+//**********************************************************************
+/* 
+ * 文件名 : 四位数码管
+ * 描述 : 四位数管显示数字从0000到9999.
+ * 作者 : www.keyes-robot.com
+*/
+#define d_a 21   //定义数码管a的引脚GP21
+#define d_b 28
+#define d_c 16
+#define d_d 18
+#define d_e 19
+#define d_f 22
+#define d_g 15
+#define d_dp 17
+
+#define G1 20   //D定义第一组数码管G1到引脚GP20
+#define G2 26
+#define G3 27
+#define G4 14
+
+//数码管0-F码值
+unsigned char num[17][8] =
+{
+ //a  b  c  d  e  f  g  dp 
+  {1, 1, 1, 1, 1, 1, 0, 0},     //0
+  {0, 1, 1, 0, 0, 0, 0, 0},     //1
+  {1, 1, 0, 1, 1, 0, 1, 0},     //2
+  {1, 1, 1, 1, 0, 0, 1, 0},     //3
+  {0, 1, 1, 0, 0, 1, 1, 0},     //4
+  {1, 0, 1, 1, 0, 1, 1, 0},     //5
+  {1, 0, 1, 1, 1, 1, 1, 0},     //6
+  {1, 1, 1, 0, 0, 0, 0, 0},     //7
+  {1, 1, 1, 1, 1, 1, 1, 0},     //8
+  {1, 1, 1, 1, 0, 1, 1, 0},     //9
+  {1, 1, 1, 0, 1, 1, 1, 1},     //A
+  {1, 1, 1, 1, 1, 1, 1, 1},     //B
+  {1, 0, 0, 1, 1, 1, 0, 1},     //C
+  {1, 1, 1, 1, 1, 1, 0, 1},     //D
+  {1, 0, 0, 1, 1, 1, 1, 1},     //E
+  {1, 0, 0, 0, 1, 1, 1, 1},     //F
+  {0, 0, 0, 0, 0, 0, 0, 1},     //.
+};
+
+void setup()
+{
+  pinMode(d_a,OUTPUT);    //设置为输出引脚
+  pinMode(d_b,OUTPUT);
+  pinMode(d_c,OUTPUT);
+  pinMode(d_d,OUTPUT);
+  pinMode(d_e,OUTPUT);
+  pinMode(d_f,OUTPUT);
+  pinMode(d_g,OUTPUT);
+  pinMode(d_dp,OUTPUT);
+
+  pinMode(G1,OUTPUT);
+  pinMode(G2,OUTPUT);
+  pinMode(G3,OUTPUT);
+  pinMode(G4,OUTPUT);
+}
+
+void loop()
+{
+
+  //从0开始计数，逐渐增加1到9999，重复.
+  for(int l = 0;l < 10;l++ )
+  {
+    for(int k = 0; k < 10;k++)
+    {
+      for(int j = 0; j < 10; j++)
+      {
+        for(int i = 0;i < 10;i++)
+        {
+          //一秒钟闪光125次等于一秒钟.
+          //1000/8=125
+          for(int q = 0;q<125;q++)
+          {
+            Display(1,l);//第一个数码管显示L值.
+            delay(2);
+            Display(2,k);
+            delay(2);
+            Display(3,j);
+            delay(2);
+            Display(4,i);
+            delay(2);
+          }
+
+        }
+      }
+    }
+  }
+  
+
+}
+
+//显示功能:g取值为1 ~ 4,num取值为0 ~ 9
+void Display(unsigned char g,unsigned char n) 
+{
+  digitalWrite(d_a,LOW);      //
+  digitalWrite(d_b,LOW);
+  digitalWrite(d_c,LOW);
+  digitalWrite(d_d,LOW);
+  digitalWrite(d_e,LOW);
+  digitalWrite(d_f,LOW);
+  digitalWrite(d_g,LOW);
+  digitalWrite(d_dp,LOW);
+
+  switch(g)           //g 的选择
+  {
+    case 1:
+      digitalWrite(G1,LOW);   //选择第一位
+      digitalWrite(G2,HIGH);
+      digitalWrite(G3,HIGH);
+      digitalWrite(G4,HIGH);
+      break;
+    case 2:
+      digitalWrite(G1,HIGH);
+      digitalWrite(G2,LOW);   //选择第二位
+      digitalWrite(G3,HIGH);
+      digitalWrite(G4,HIGH);
+      break;
+    case 3:
+      digitalWrite(G1,HIGH);
+      digitalWrite(G2,HIGH);
+      digitalWrite(G3,LOW);   //选择第三位
+      digitalWrite(G4,HIGH);
+      break;
+    case 4:
+      digitalWrite(G1,HIGH);
+      digitalWrite(G2,HIGH);
+      digitalWrite(G3,HIGH);
+      digitalWrite(G4,LOW);   //选择第四个位
+      break;
+    default:break;
+  }
+
+  digitalWrite(d_a,num[n][0]);      //a查询代码值表
+  digitalWrite(d_b,num[n][1]);
+  digitalWrite(d_c,num[n][2]);
+  digitalWrite(d_d,num[n][3]);
+  digitalWrite(d_e,num[n][4]);
+  digitalWrite(d_f,num[n][5]);
+  digitalWrite(d_g,num[n][6]);
+  digitalWrite(d_dp,num[n][7]);
+}
+//**********************************************************************
+```
+
 项目现象：
 
 项目代码上传成功后，利用USB线上电，你会看到的现象是：四位数码管显示数字，并在一个无限循环中重复这些动作。
@@ -649,6 +1162,203 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 ![](media/3b050fbaf0be0037f5cc2a215d544306.png)
 
 项目代码：
+
+```cpp
+//**********************************************************************************
+/* 
+ * 文件名  : 8×8 点阵屏显示
+ * 描述 : 8×8点阵显示从0到9的数字.
+ * 作者  : www.keyes-robot.com
+*/
+int R[] = {18,26,17,21,10,16,11,14};
+int C[] = {22,12,13,19,15,20,27,28};
+
+unsigned char data_0[8][8] =
+{
+{0,0,1,1,1,0,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,0,1,1,1,0,0,0}
+};
+
+unsigned char data_1[8][8] =
+{
+{0,0,0,0,1,0,0,0},
+{0,0,0,1,1,0,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,1,1,1,0,0}
+};
+
+unsigned char data_2[8][8] =
+{
+{0,0,1,1,1,0,0,0},
+{0,1,0,0,0,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,1,0,0,0,0},
+{0,0,1,0,0,0,0,0},
+{0,1,1,1,1,1,0,0},
+{0,0,0,0,0,0,0,0}
+};
+
+unsigned char data_3[8][8] =
+{
+{0,0,1,1,1,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,0,1,1,1,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,0,1,1,1,1,0,0},
+{0,0,0,0,0,0,0,0}
+};
+
+unsigned char data_4[8][8] =
+{
+{0,1,0,0,0,0,0,0},
+{0,1,0,0,1,0,0,0},
+{0,1,0,0,1,0,0,0},
+{0,1,1,1,1,1,1,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,0,0,0,0,0}
+};
+
+unsigned char data_5[8][8] =
+{
+{0,1,0,0,0,0,0,0},
+{0,1,1,1,1,1,0,0},
+{0,1,0,0,0,0,0,0},
+{0,1,1,1,1,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,1,1,1,1,1,0,0},
+{0,0,0,0,0,0,0,0}
+};
+
+unsigned char data_6[8][8] =
+{
+{0,1,1,1,1,1,0,0},
+{0,1,0,0,0,0,0,0},
+{0,1,0,0,0,0,0,0},
+{0,1,1,1,1,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,1,1,1,1,0,0},
+{0,0,0,0,0,0,0,0}
+};
+
+unsigned char data_7[8][8] =
+{
+{0,0,0,0,0,0,0,0},
+{0,1,1,1,1,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,0,0,0,1,0,0,0},
+{0,0,0,1,0,0,0,0},
+{0,0,1,0,0,0,0,0},
+{0,1,0,0,0,0,0,0},
+{0,0,0,0,0,0,0,0}
+};
+
+unsigned char data_8[8][8] =
+{
+{0,1,1,1,1,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,1,1,1,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,1,1,1,1,0,0},
+{0,0,0,0,0,0,0,0}
+};
+
+unsigned char data_9[8][8] =
+{
+{0,1,1,1,1,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,0,0,0,1,0,0},
+{0,1,1,1,1,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,0,0,0,0,1,0,0},
+{0,1,1,1,1,1,0,0},
+{0,0,0,0,0,0,0,0}
+};
+
+void Display(unsigned char dat[8][8])
+{
+for(int c = 0; c<8;c++)
+{
+digitalWrite(C[c],LOW);
+for(int r = 0;r<8;r++)
+{
+digitalWrite(R[r],dat[r][c]);
+}
+delay(1);
+Clear();
+}
+}
+
+void Clear()
+{
+for(int i = 0;i<8;i++)
+{
+digitalWrite(R[i],LOW);
+digitalWrite(C[i],HIGH);
+}
+}
+
+void setup(){
+  for(int i = 0;i<8;i++)
+  {
+    pinMode(R[i],OUTPUT);
+    pinMode(C[i],OUTPUT);
+  }
+
+}
+
+void loop(){
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_0);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_1);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_2);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_3);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_4);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_5);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_6);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_7);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_8);
+  }
+  for (int i = 1; i <= 100; i = i + (1)) {
+    Display(data_9);
+  }
+}
+//**********************************************************************************
+```
 
 项目现象：
 
@@ -702,6 +1412,54 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 
 ![](media/c96c92db4125b2cc518a0ed5f72e33f9.png)
 
+项目代码：
+
+```cpp
+//**********************************************************************
+/* 
+ * 文件名 : 74HC595N 控制 8 个灯
+ * 描述 : 使用74HC575N驱动8个led显示流动光.
+ * 作者 : www.keyes-robot.com
+*/
+int dataPin = 18;   // 引脚接74HC595的DS(GP14)  
+int latchPin = 20;  // 引脚连接到ST_CP的74HC595(GP12)
+int clockPin = 21;  // 引脚连接到74HC595的SH_CP(GP11)          
+
+void setup() { // 将引脚设置为输出
+  pinMode(latchPin, OUTPUT);
+  pinMode(clockPin, OUTPUT);
+  pinMode(dataPin, OUTPUT);
+}
+
+void loop() {
+  // 定义一个单字节变量，用这8位表示LED条形图中8个LED的状态.
+  // 这个变量被赋值给0x01，也就是二进制的00000001，这表示只有一个LED灯亮着.
+  byte x = 0x01;    // 0b 0000 0001
+  for (int j = 0; j < 8; j++) { // 让led从右到左点亮
+    writeTo595(LSBFIRST, x);
+    x <<= 1; // 使变量向左移动一位，然后明亮的LED向左移动一步.
+    delay(100);
+  }
+  delay(100);
+  x = 0x80;       //0b 1000 0000
+  for (int j = 0; j < 8; j++) { // 让led从左到右点亮
+    writeTo595(LSBFIRST, x);
+    x >>= 1;    
+    delay(100);
+  }
+  delay(100);
+}
+void writeTo595(BitOrder order, byte _data ) {
+  // 输出低电平到latchPin
+  digitalWrite(latchPin, LOW);
+  // 发送串行数据到74HC595
+  shiftOut(dataPin, clockPin, order, _data);
+  // 输出高电平到latchPin, 74HC595将数据更新到并行输出端口.
+  digitalWrite(latchPin, HIGH);
+}
+//**********************************************************************************
+```
+
 项目现象：
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：8个LED开始以流水模式闪烁。
@@ -733,6 +1491,7 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 ![](media/9197d4aff9356c585b7ef68e33a6881d.png)
 
 晶体管:
+
 由于蜂鸣器需要很大的电流，ESP32输出能力的GPIO不能满足要求，这里需要一个NPN型晶体管来放大电流。晶体管，全称:半导体晶体管，是一种控制电流的半导体器件。晶体管可以用来放大微弱信号，也可以用作开关。它有三个电极(pin)：基极(b)，集电极(c)和发射极(e)。当电流通过“be”之间时，“ce”将允许几倍的电流通过(晶体管放大)，此时，晶体管在放大区工作。当“be”之间的电流超过某个值时，“ce”将不再允许电流增加，此时晶体管工作在饱和区。
 
 晶体管有两种类型如下所示：PNP晶体管和NPN晶体管
@@ -758,6 +1517,31 @@ RGB led由三种颜色(红、绿、蓝)组成，通过混合这三种基本颜�
 VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑或树莓派Pico板。同样，树莓派Pico板的36-40引脚接线时也要小心，避免短路。
 
 有源蜂鸣器正极(“+”/长引脚)接引脚16，负极（短引脚）接GND。
+
+项目代码：
+
+```cpp
+//**********************************************************************
+/* 
+ * 文件名 : 有源蜂鸣器
+ * 描述 : 有源蜂鸣器发出滴滴声.
+ * 作者 : www.keyes-robot.com
+*/
+#define buzzerPin  16   //蜂鸣器引脚定义
+
+void setup ()
+{
+  pinMode (buzzerPin, OUTPUT);
+}
+void loop ()
+{
+  digitalWrite (buzzerPin, HIGH);
+  delay (500);
+  digitalWrite (buzzerPin, LOW);
+  delay (500);
+}
+//**********************************************************************************
+```
 
 项目现象：
 
@@ -795,6 +1579,51 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 
 ![](media/0257f2526dcedd215a11ccbce45ded51.png)
 
+项目代码：
+
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 无源蜂鸣器
+ * 描述 : 无源蜂鸣器发出警报.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_BUZZER 16   //蜂鸣器引脚定义
+
+void setup() {
+  pinMode(PIN_BUZZER, OUTPUT);
+}
+
+void loop() {
+    alert();
+}
+
+void alert() {
+  float sinVal;         // 定义一个变量来保存sinVal
+  int toneVal;          // 定义一个变量来保存声音频率
+  for (int x = 0; x < 360; x += 10) {     // X从0-360
+    sinVal = sin(x * (PI / 180));       // 计算sinx
+    toneVal = 2000 + sinVal * 500;      // 根据sinx计算声音的频率
+    freq(PIN_BUZZER, toneVal, 10);
+  }
+}
+
+void freq(int PIN, int freqs, int times) {
+  if (freqs == 0) {
+    digitalWrite(PIN, LOW);
+  }
+  else {
+    for (int i = 0; i < times * freqs / 1000; i ++) {
+      digitalWrite(PIN, HIGH);
+      delayMicroseconds(1000000 / freqs / 2);
+      digitalWrite(PIN, LOW);
+      delayMicroseconds(1000000 / freqs / 2);
+    }
+  }
+}
+//**********************************************************************
+```
+
 项目现象：
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：无源蜂鸣器发出警报声。
@@ -806,7 +1635,7 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 你知道树莓派Pico板可以在你按下按键的时候点亮LED吗?
 在这个项目中，我们将使用树莓派Pico板，一个按键开关和一个LED来制作一个迷你台灯。
 
-项目代码：
+项目元件：
 
 |![](media/d7bde912c31f86d5e3854e608a5ff08f.jpeg)|![](media/2762753d227ba94de9f6e5c9ff79fe53.png)|![](media/5b8fea4657b47510d199f740fdcaaa9d.png)|![](media/ef77f5a64c382157fc2dea21ec373fef.png)|![](media/da8a2a9d15baf7280966f3fdbb025a8c.png)|
 |-|-|-|-|-|
@@ -870,6 +1699,43 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 
 ![](media/18484e5d16b6d89c63825cc2efa6a543.png)
 
+项目代码：
+
+```cpp
+//**********************************************************************
+/* 
+ * 文件名  : 小台灯
+ * 描述 : 模拟小台灯.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_LED    19
+#define PIN_BUTTON 22
+bool ledState = false;
+
+void setup() {
+  // 初始化数字引脚PIN_LED作为输出.
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_BUTTON, INPUT);
+}
+
+// 循环函数会一直循环下去
+void loop() {
+  if (digitalRead(PIN_BUTTON) == LOW) {
+    delay(20);
+    if (digitalRead(PIN_BUTTON) == LOW) {
+      reverseGPIO(PIN_LED);
+    }
+    while (digitalRead(PIN_BUTTON) == LOW);
+  }
+}
+
+void reverseGPIO(int pin) {
+  ledState = !ledState;
+  digitalWrite(pin, ledState);
+}
+//**********************************************************************
+```
+
 项目现象：
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：按下按钮，LED亮起；当按钮松开时，LED仍亮着。再次按下按钮，LED熄灭；当按钮释放时，LED保持关闭。是不是很像个小台灯？
@@ -917,6 +1783,54 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 ![](media/793740d0b936e516ca354111e2d0eb79.png)
 
 ![](media/18484e5d16b6d89c63825cc2efa6a543.png)
+
+项目代码：
+
+```cpp
+//**********************************************************************
+/* 
+ * 文件名  : 模拟沙漏
+ * 描述 : 倾斜开关和四个led模拟沙漏.
+ * 作者 : www.keyes-robot.com
+*/
+#define SWITCH_PIN  22  // 倾斜开关连接到GP22
+byte switch_state = 0;
+void setup()
+{
+     for(int i=16;i<20;i++)
+  {
+        pinMode(i, OUTPUT);
+  } 
+    pinMode(SWITCH_PIN, INPUT);
+ for(int i=16;i<20;i++)
+  {
+    digitalWrite(i,0);
+  } 
+  Serial.begin(9600);
+}
+void loop()
+{
+switch_state = digitalRead(SWITCH_PIN); 
+Serial.println(switch_state);
+ if (switch_state == 0) 
+ {
+ for(int i=16;i<20;i++)
+  {
+    digitalWrite(i,1);
+    delay(500);
+  } 
+  }
+   if (switch_state == 1) 
+ {
+   for(int i=19;i>15;i--)
+   {
+    digitalWrite(i,0);
+    delay(500);
+   }
+  }
+}
+//**********************************************************************************
+```
 
 项目结果：
 
@@ -978,6 +1892,44 @@ VUSB应连接到USB线的正极，如果它连接到GND，它可能烧坏电脑�
 
 ![](media/a9539236b5a3cfbce85a0b67691083e2.png)
 
+项目代码：
+
+```cpp
+//**********************************************************************
+/* 
+ * 文件名 : 防窃警报器
+ * 文件名 : 人体红外传感器,蜂鸣器和LED模拟防盗报警.
+ * 作者 : www.keyes-robot.com
+*/
+#define buzzerPin   19   // 蜂鸣器的引脚
+#define ledPin   22     // LED的引脚
+#define pirPin   2     // 人体红外传感器的引脚
+byte pirStat = 0;   // 人体红外传感器的状态
+void setup() {
+ pinMode(buzzerPin, OUTPUT); 
+ pinMode(ledPin, OUTPUT);    
+ pinMode(pirPin, INPUT);     
+}
+void loop()
+{
+ pirStat = digitalRead(pirPin); 
+ if (pirStat == HIGH)
+ {            // 如果发现有人或动物移动
+   digitalWrite(buzzerPin, HIGH);  // 蜂鸣器蜂鸣
+   digitalWrite(ledPin, HIGH);  // led灯点亮
+   delay(500);
+   digitalWrite(buzzerPin, LOW);  // 蜂鸣器不响
+   digitalWrite(ledPin, LOW);  // led熄灭
+   delay(500);
+ } 
+ else {
+   digitalWrite(buzzerPin, LOW); // 如果没有发现人或动物在移动，关闭蜂鸣器
+   digitalWrite(ledPin, LOW);  // led熄灭
+ }
+}
+//*********************************************************************************
+```
+
 项目现象：
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：如果人体红外传感器检测到附近有人移动时，蜂鸣器就会不断地发出警报，且LED不断地闪烁。
@@ -1038,6 +1990,36 @@ LCD_128X32_DOT技术参数：
 
 lcd128_32_io库添加完成后，你可以打开我们提供的代码：
 
+```cpp
+//**********************************************************************************
+/*
+ * 文件名 : LCD 128*32
+ * 描述 : LCD 128*32 显示字符串
+ * 作者  : www.keyes-robot.com
+*/
+#include "lcd128_32_io.h"
+
+//创建 lCD128 *32 引脚，sda--->20， scl--->21
+lcd lcd(20, 21);
+
+void setup() {
+  lcd.Init(); //初始化
+  lcd.Clear();  //清除
+}
+
+void loop() {
+  lcd.Cursor(0, 4); //设置显示位置
+  lcd.Display("KEYESTUDIO"); //设置显示参数
+  lcd.Cursor(1, 0);
+  lcd.Display("ABCDEFGHIJKLMNOPQR");
+  lcd.Cursor(2, 0);
+  lcd.Display("123456789+-*/<>=$@");
+  lcd.Cursor(3, 0);
+  lcd.Display("%^&(){}:;'|?,.~\\[]");
+}
+//**********************************************************************************
+```
+
 项目现象：
 
 项目代码上传成功后，利用USB线上电，你会看到的现象是：128X32LCD模块显示屏第一行显示“keyes”、第二行显示“ABCDEFGHIJKLMNOPQR”、第三行显示“123456789+-\*/\<\>=$@”、第四行显示“%^&(){}:;'|?,.~\\\[\]”。
@@ -1092,6 +2074,46 @@ L293D引脚图：
 ![](media/40a4235ff016ce29140f3c7cedab4610.png)
 
 ![](media/272dd53c27d3abc9396d7dbde384ff5f.png)
+
+项目代码：
+
+```cpp
+//**********************************************************************************
+/*
+ * 文件名 : 小风扇
+ * 描述 : 风扇顺时针旋转，停止，逆时针旋转，停止，循环.
+ * 作者 : www.keyes-robot.com
+*/
+#define IN1 17  // L293D的IN1引脚
+#define IN2 16  //L293D的IN2引脚
+#define ENA 18  //L293D的ENA引脚
+void setup()
+{
+pinMode(IN1,OUTPUT); //设置N1为输出
+pinMode(IN2,OUTPUT); //设置N2为输出
+pinMode(ENA,OUTPUT); //设置ENA为输出
+}
+void loop()
+{
+//顺时针旋转5秒
+digitalWrite(IN1,LOW);
+digitalWrite(IN2,HIGH);
+analogWrite(ENA,250);
+delay(5000);
+//停止2秒 
+analogWrite(ENA,0);
+delay(2000);
+//逆时针旋转5s
+digitalWrite(IN1,HIGH);
+digitalWrite(IN2,LOW);
+analogWrite(ENA,250);
+delay(5000);
+//停止2秒
+analogWrite(ENA,0);
+delay(2000);
+}
+//********************************************************************************
+```
 
 项目现象：
 
@@ -1163,7 +2185,38 @@ L293D引脚图：
 
 Servo库添加完成后，你可以打开我们提供的代码：
 
- 项目现象：
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 舵机
+ * 描述 : 控制舵机进行清扫
+ * 作者 : www.keyes-robot.com
+*/
+#include <Servo.h>
+#define servoPin 16
+
+Servo myServo;  // 创建舵机对象来控制舵机
+int pos = 0;    // 创建变量存储舵机位置
+
+void setup() {
+  myServo.attach(servoPin);  // 将舵机连接到GP16引脚上
+}
+
+void loop() {
+  for (pos = 0; pos <= 180; pos += 1) { // 从0°到180°
+    // 以1度为阶
+    myServo.write(pos);              // 告诉舵机在变量'pos'的位置
+    delay(15);                       // 等待15毫秒舵机到达对应位置
+  }
+  for (pos = 180; pos >= 0; pos -= 1) { // 从180度到0度
+    myServo.write(pos);              // 告诉舵机在变量'pos'的位置
+    delay(15);                       // 等待15毫秒舵机到达对应位置
+  }
+}
+//********************************************************************************
+```
+
+项目现象：
 
 项目代码上传成功后，利用USB线上电，你会看到的现象是：舵机将从0°旋转到180°，然后反转方向使其从180°旋转到0°，并在一个无限循环中重复这些动作。
 
@@ -1223,11 +2276,74 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 
 ![](media/6fa632d2b70e97dd55565d23ec15d245.png)
 
- 项目原理图和接线图：
+项目原理图和接线图：
 
 ![](media/81301873ba52d2319b71fc3e61ff7d5d.png)
 
 ![](media/b9751d6689231336b15e7993995da032.png)
+
+项目代码：
+
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 步进电机
+ * 描述 : 使用ULN2003驱动步进电机.
+ * 作者 : www.keyes-robot.com
+*/
+// 连接步进电机驱动器的端口
+int outPorts[] = {21, 20, 19, 18};
+
+void setup() {
+  // set pins to output
+  for (int i = 0; i < 4; i++) {
+    pinMode(outPorts[i], OUTPUT);
+  }
+}
+
+void loop()
+{
+  // 旋转一圈
+  moveSteps(true, 32 * 64, 3);
+  delay(1000);
+  // 向另一个方向旋转一圈
+  moveSteps(false, 32 * 64, 3);
+  delay(1000);
+}
+
+//建议:在3 ~ 20毫秒范围内电机转动精确
+void moveSteps(bool dir, int steps, byte ms) {
+  for (unsigned long i = 0; i < steps; i++) {
+    moveOneStep(dir); // 旋转一步
+    delay(constrain(ms,3,20));        // 控制速度
+  }
+}
+
+void moveOneStep(bool dir) {
+  // 定义一个变量，用四位低位表示端口的状态
+  static byte out = 0x01;
+  // 根据旋转方向确定移动方向
+  if (dir) {  // 循环左移
+    out != 0x08 ? out = out << 1 : out = 0x01;
+  }
+  else {      // 循环右移
+    out != 0x01 ? out = out >> 1 : out = 0x08;
+  }
+  // 向每个端口输出信号
+  for (int i = 0; i < 4; i++) {
+    digitalWrite(outPorts[i], (out & (0x01 << i)) ? HIGH : LOW);
+  }
+}
+
+void moveAround(bool dir, int turns, byte ms){
+  for(int i=0;i<turns;i++)
+    moveSteps(dir,32*64,ms);
+}
+void moveAngle(bool dir, int angle, byte ms){
+  moveSteps(dir,(angle*32*64/360),ms);
+}
+//********************************************************************************
+```
 
 项目结果：
 
@@ -1267,11 +2383,35 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 
 ![](media/33bc9c0cb70b5b4edeb12b8326ab02a9.png)
 
+项目代码：
+
+```cpp
+//**********************************************************************************
+/*
+ * 文件名 : 继电器
+ * 描述 : 继电器打开和关闭.
+ * 作者 : www.keyes-robot.com
+*/
+#define  Relay  16 // 定义了数字引脚16
+void setup()
+{
+pinMode(Relay, OUTPUT); // 数字 "Relay" 作为输出
+}
+void loop()
+{
+digitalWrite(Relay, HIGH); // 打开继电器
+delay(1000); //延时1秒
+digitalWrite(Relay, LOW); // 关闭继电器
+delay(1000); // 延时1秒
+}
+//**********************************************************************************
+```
+
 项目结果：
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：继电器将循环开与关，开启1秒，关闭1秒。同时可以听到继电器开与关的声音，还可以看到继电器上的指示灯指示状态的变化。
 
-### 项目21：调光灯
+### 项目 22：调光灯
 
 项目介绍：
 
@@ -1298,6 +2438,30 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 
 ![](media/fb36b9b05a5082fe9255b42eb90cf330.png)
 
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 读取电位器模拟值
+ * 描述 : ADC的基本用法
+ * 作者  : www.keyes-robot.com
+*/
+#define PIN_ANALOG_IN  26  //电位计的引脚
+
+void setup() {
+  Serial.begin(115200);
+}
+
+//在loop()函数中，调用analogRead来获取ADC0的ADC值，并将其赋给adcVal. 
+//通过公式计算测量到的电压值，并通过串口监视器打印这些数据.
+void loop() {
+  int adcVal = analogRead(PIN_ANALOG_IN);
+  double voltage = adcVal / 1023.0 * 3.3;
+  Serial.println("ADC Value: " + String(adcVal) + " --- Voltage Value: " + String(voltage) + "V");
+  delay(500);
+}
+//**********************************************************************************
+```
+
 上传代码成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：串口监视器窗口将打印出电位器的ADC值和电压值，转动电位器手柄时，ADC值和电压值发生变化。如下图所示：
 
 ![](media/0d9212c335a998d6783758f40f6095bc.png)
@@ -1309,6 +2473,29 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 ![](media/f13f9ab55497276e4323ca97479cb69b.png)
 
 ![](media/b08506476d0321b6040e38ce2992f775.png)
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 调光灯
+ * 描述 : 利用电位器控制LED的亮度.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_ADC0    26  //电位器的引脚
+#define PIN_LED     16  // LED的引脚
+
+void setup() {
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_ADC0, INPUT);
+}
+
+void loop() {
+  int adcVal = analogRead(PIN_ADC0); //读取电位器的ADC值
+  analogWrite(PIN_LED, map(adcVal, 0, 1023, 0, 255));//将ADC映射到PWM占空比来控制LED亮度.
+  delay(10);
+}
+//**********************************************************************************
+```
 
 项目现象：
 
@@ -1351,6 +2538,30 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 
 ![](media/87ee33681081148ff7b4e8f6ed485833.png)
 
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名  : 读取火焰传感器模拟值
+ * 描述 : ADC的基本用法
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_ANALOG_IN  26  //火焰传感器的引脚
+
+void setup() {
+  Serial.begin(115200);
+}
+
+//在loop()函数中，调用analogRead来获取ADC0的ADC值，并将其赋给adcVal. 
+//通过公式计算测量到的电压值，并通过串口监视器打印这些数据.
+void loop() {
+  int adcVal = analogRead(PIN_ANALOG_IN);
+  double voltage = adcVal / 1023.0 * 3.3;
+  Serial.println("ADC Value: " + String(adcVal) + " --- Voltage Value: " + String(voltage) + "V");
+  delay(500);
+}
+//**********************************************************************************
+```
+
 上传代码成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：串口监视器窗口将打印出火焰传感器读取的模拟值，当火焰靠近火焰传感器时，模拟值增大；反之，模拟值减小。
 
 ![](media/c9783eb837b702694dffa8562e93d178.png)
@@ -1364,6 +2575,41 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 ![](media/897914ede2a0a221bff1da80d7ead221.png)
 
 项目代码：（注意：![](media/4b3a41657bb185bc081cc3768c117634.png)代码中的阀值500可以根据实际情况自己重新设置）
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名  : 火焰报警器
+ * 描述 : 通过火焰传感器控制蜂鸣器和LED.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_ADC0      26  //火焰传感器的引脚
+#define PIN_LED       16  // LED的引脚
+#define PIN_BUZZER    17  // 蜂鸣器的引脚
+
+void setup() {
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_ADC0, INPUT);
+}
+
+void loop() {
+  int adcVal = analogRead(PIN_ADC0); //读取火焰传感器的ADC值
+  if (adcVal >= 500) {
+    digitalWrite (PIN_BUZZER, HIGH); //蜂鸣器鸣叫
+    digitalWrite(PIN_LED, HIGH); // 点亮LED
+    delay(500); // 延时0.5秒.
+    digitalWrite(PIN_LED, LOW); // 熄灭 LED
+    delay(500); // 延时0.5秒
+  }
+  else
+  {
+    digitalWrite(PIN_LED, LOW);  //熄灭LED
+    digitalWrite (PIN_BUZZER, LOW); //关闭蜂鸣器
+  }
+}
+//**********************************************************************************
+```
 
 项目现象：
 
@@ -1406,6 +2652,30 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 
 ![](media/f959367212742f632f48c79543e74c48.png)
 
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 读取光敏电阻的模拟值
+ * 描述 : ADC的基本用法
+ * 作者  : www.keyes-robot.com
+*/
+#define PIN_ANALOG_IN  26  //光敏传感器的引脚
+
+void setup() {
+  Serial.begin(115200);
+}
+
+//在loop()函数中，调用analogRead来获取ADC0的ADC值，并将其赋给adcVal. 
+//通过公式计算测量到的电压值，并通过串口监视器打印这些数据.
+void loop() {
+  int adcVal = analogRead(PIN_ANALOG_IN);
+  double voltage = adcVal / 1023.0 * 3.3;
+  Serial.println("ADC Value: " + String(adcVal) + " --- Voltage Value: " + String(voltage) + "V");
+  delay(500);
+}
+//**********************************************************************************
+```
+
 上传代码成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：串口监视器窗口将打印光敏电阻读取的模拟值，当逐渐减弱光敏电阻所处环境中的光线强度时，模拟值逐渐增大；反之，模拟值逐渐减小。
 
 ![](media/c9783eb837b702694dffa8562e93d178.png)
@@ -1419,6 +2689,29 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 ![](media/d34c5f9f70d90d560be98038169c270d.png)
 
 项目代码：
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 小夜灯
+ * 描述 : 光敏传感器控制LED的亮度.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_ADC0    26  // 光敏传感器的引脚
+#define PIN_LED     16  // LED的引脚
+
+void setup() {
+  pinMode(PIN_LED, OUTPUT);
+  pinMode(PIN_ADC0, INPUT);
+}
+
+void loop() {
+  int adcVal = analogRead(PIN_ADC0); //读取光敏传感器的ADC值
+  analogWrite(PIN_LED, map(adcVal, 0, 1023, 0, 255));//将ADC映射到PWM占空比来控制LED亮度.
+  delay(10);
+}
+//**********************************************************************************
+```
 
 项目结果：
 
@@ -1447,6 +2740,45 @@ ULN2003步进电机驱动板：ULN2003型步进电机驱动器，将微弱信号
 ![](media/13089278eeceeda77e4023db7d60a29e.png)![](media/98a0ef97cf5053ad684f4197ea9f101b.png)
 
 项目结果：
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 人体感应灯
+ * 描述 : 采用光敏传感器和人体红外传感器控制LED.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_ADC0  26   //光敏传感器的引脚
+#define PIN_LED1   16  // 外接LED的引脚
+#define PIN_LED2   25  // Pico板上内置LED的引脚
+#define pirPin   2     // 人体红外传感器的引脚
+byte pirStat = 0;   // 人体红外传感器的状态
+void setup() {
+  pinMode(PIN_LED1, OUTPUT);
+  pinMode(PIN_LED2, OUTPUT);
+  pinMode(PIN_ADC0, INPUT);
+  pinMode(pirPin, INPUT);
+}
+
+void loop() {
+  int adcVal = analogRead(PIN_ADC0); //读取光敏传感器的ADC值
+  pirStat = digitalRead(pirPin); //读取人体红外传感器的值
+  if (adcVal >= 500) {
+      digitalWrite(PIN_LED2, HIGH); //点亮Pico板上的内置LED 
+      if (pirStat == HIGH){
+         digitalWrite(PIN_LED1, HIGH);//点亮外接LED
+         } 
+      else{
+         digitalWrite(PIN_LED1, LOW);//熄灭外接LED灯   
+        }
+  }
+   else{
+      digitalWrite(PIN_LED1, LOW);//熄灭外接LED灯
+      digitalWrite(PIN_LED2, LOW);//熄灭Pico板上的内置LED
+      }
+}
+//**********************************************************************************
+```
 
 项目代码上传成功后，利用USB线上电，可以看到的现象是：当你的手覆盖光敏电阻的感光部分来模拟黑暗状态时，树莓派Pico板内置的LED点亮，然后用另一只手在人体红外传感器前面晃动，外接LED也点亮，而且手停止晃动后过一会儿外接LED会自动关闭。如果光敏电阻的感光部分没有被覆盖，我们可以看到树莓派Pico板内置的LED灯熄灭了，这时候，用手在人体红外传感器前面晃动，外接LED处于熄灭状态。
 
@@ -1493,9 +2825,36 @@ VCC接单片机电源输出端V/VCC（3.3/5V），GND接单片机G/GND，原始�
 
 ![](media/bbcd8beb3a10e0f5d73dbd527b9dc0f1.png)
 
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 读取摇杆的值
+ * 描述 : 从摇杆传感器读取数据.
+ * 作者 : www.keyes-robot.com
+*/
+int xyzPins[] = {27, 26, 28};   //x, y, z引脚
+void setup() {
+  Serial.begin(115200);
+  pinMode(xyzPins[0], INPUT); //x 轴. 
+  pinMode(xyzPins[1], INPUT); //y 轴. 
+  pinMode(xyzPins[2], INPUT_PULLUP);   //z 轴是一个按钮.
+}
+
+// 在loop()中，使用analogRead()读取X轴和Y轴的值，使用digitalRead()读取Z轴的值，然后显示它们.
+void loop() {
+  int xVal = analogRead(xyzPins[0]);
+  int yVal = analogRead(xyzPins[1]);
+  int zVal = digitalRead(xyzPins[2]);
+  Serial.println("X,Y,Z: " + String(xVal) + ", " +  String(yVal) + ", " + String(zVal));
+  delay(500);
+}
+//**********************************************************************************
+```
+
 代码上传到树莓派Pico板成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：串口监视器窗口将打印当前摇杆的模拟值和数字值，移动摇杆或按下它将改变串口监视器窗口中的模拟值和数字值。
 
 ![](media/fc2b5c16e690a43bb7a5edf08483e614.png)
+
 ![](media/3cbe057d90d72db79ba8ed29316ddca4.png)
 
 摇杆模块控制RGB的电路图和接线图：
@@ -1507,6 +2866,53 @@ VCC接单片机电源输出端V/VCC（3.3/5V），GND接单片机G/GND，原始�
 ![](media/4924a62ef1a0b35f3d6637a461929f03.png)
 
 项目代码：
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 摇杆控制RGB
+ * 描述 : 摇杆控制RGB亮不同颜色的光.
+ * 作者 : www.keyes-robot.com
+*/
+int xyzPins[] = {27, 26, 28};   //x,y,z 引脚
+int ledPins[] = {18, 17, 16};    //定义红，绿，蓝led引脚
+void setup() {
+  pinMode(xyzPins[0], INPUT); //x 轴. 
+  pinMode(xyzPins[1], INPUT); //y 轴. 
+  pinMode(xyzPins[2], INPUT_PULLUP);   //z 轴是一个按钮.
+  for (int i = 0; i < 3; i++) {   //设置pwm通道,1KHz,8bit
+    pinMode(ledPins[i], OUTPUT);
+  }
+}
+
+// 在loop()中，使用analogRead()读取X轴和Y轴的值，使用digitalRead()读取Z轴的值，然后显示它们.
+void loop() {
+  int xVal = analogRead(xyzPins[0]);
+  int yVal = analogRead(xyzPins[1]);
+  int zVal = digitalRead(xyzPins[2]);
+  if (xVal < 200){
+     analogWrite(ledPins[0], 255); //共阴极LED，高电平点亮LED.
+     analogWrite(ledPins[1], 0);
+     analogWrite(ledPins[2], 0);
+   }
+  else if (xVal > 800){
+     analogWrite(ledPins[0], 0); 
+     analogWrite(ledPins[1], 255);
+     analogWrite(ledPins[2], 0);
+   }
+  else if (yVal < 200){
+     analogWrite(ledPins[0], 0); 
+     analogWrite(ledPins[1], 0);
+     analogWrite(ledPins[2], 255);
+   }
+  else if (yVal > 800){
+     analogWrite(ledPins[0], 255); 
+     analogWrite(ledPins[1], 255);
+     analogWrite(ledPins[2], 255);
+   }
+}
+//**********************************************************************************
+```
 
 项目现象：
 
@@ -1552,10 +2958,7 @@ VCC接单片机电源输出端V/VCC（3.3/5V），GND接单片机G/GND，原始�
 
 温湿度传感器数据时序图：
 
-用户主机（MCU）发送一次开始信号后，温湿度传感器从低功耗模式转换到高速模式，待主机开始信号结束
-
-后，温湿度传感器发送响应信号，送出 40bit
-的数据，并触发一次信采集。信号发送如图所示。
+用户主机（MCU）发送一次开始信号后，温湿度传感器从低功耗模式转换到高速模式，待主机开始信号结束后，温湿度传感器发送响应信号，送出 40bit的数据，并触发一次信采集。信号发送如图所示。
 
 ![](media/c3038afcfc88d77da5ce9e8facf8ef32.png)
 
@@ -1575,7 +2978,7 @@ VCC接单片机电源输出端V/VCC（3.3/5V），GND接单片机G/GND，原始�
 
 温湿度传感器的原理图：
 
-![](media/53fa034cbbcec22579b2bdf8252c90cd.emf)
+![](media/53fa034cbbcec22579b2bdf8252c90cd.jpg)
 
 读取温湿度值：
 
@@ -1594,6 +2997,41 @@ VCC接单片机电源输出端V/VCC（3.3/5V），GND接单片机G/GND，原始�
 ![](media/66e19bb848b5c531675299b42c3326f7.png)
 
 DHT库添加完之后，你可以打开我们提供的代码：
+
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 温湿度传感器
+ * 描述 : 使用温湿度传感器测量温度和湿度。将结果打印到串口.
+ * 作者 : www.keyes-robot.com
+*/
+//在使用dht11之前，我们需要包含一个头文件. 
+//申请一个DHT对象，定义控制DHT的引脚为GPIO22.
+#include <dht.h>
+
+dht DHT;
+
+#define DHT11_PIN 22
+
+void setup(){
+  Serial.begin(115200);
+  delay(2000);
+  Serial.println("Type,\tstatus,\tHumidity (%),\tTemperature (C)");
+}
+
+void loop(){
+  int chk = DHT.read11(DHT11_PIN);//Read11()用于读取DHT11数据，并将返回值赋给变量chk.
+//如果read11()函数的返回值不等于DHTLIB_OK，这意味着数据读取失败; 
+//如果两者相等，则调用humuduty()和temperature()，获取当前环境的温湿度数据，并通过串口打印出来. 
+  if(chk == DHTLIB_OK){
+    Serial.println("humidity: " + String(DHT.humidity) + "%, temperature: " + String(DHT.temperature) + "C");
+  }else{
+    Serial.println("DHT11 Reading data error!");
+  }
+  delay(1000);
+}
+//********************************************************************************
+```
 
 代码上传到树莓派Pico板成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：串口监视器窗口将打印当前显示当前环境中的温湿度数据，如下图。
 
@@ -1617,6 +3055,48 @@ DHT库添加完之后，你可以打开我们提供的代码：
 17：I2C 128×32 LCD中的方法。
 
 DHT和lcd128_32_io库添加完成后，你可以打开我们提供的代码：
+
+```cpp
+//**********************************************************************
+/*
+ * 文件名 : 温湿度仪表
+ * 描述 : LCD显示温度值和湿度值.
+ * 作者  : www.keyes-robot.com
+*/
+//在使用dht11之前，我们需要包含一个头文件. 
+//申请一个DHT对象，定义控制DHT的引脚为GPIO22.
+#include <dht.h>
+dht DHT;
+#define DHT11_PIN 22
+//LCD128*32的库文件和lCD128*32的引脚
+#include "lcd128_32_io.h"
+lcd lcd(20, 21); //创建lCD128*32引脚，sda->20， scl->21
+
+void setup(){
+  lcd.Init(); //初始化
+  lcd.Clear();  //清除
+}
+char string[10];
+
+//LCD显示湿度值和温度值
+void loop(){
+  int chk = DHT.read11(DHT11_PIN);//Read11()用于读取DHT11数据，并将返回值赋给变量chk.
+  lcd.Cursor(0,0); //设置显示位置
+  lcd.Display("Temper:"); //设置显示参数
+  lcd.Cursor(0,8);
+  lcd.DisplayNum(DHT.temperature);
+  lcd.Cursor(0,11);
+  lcd.Display("C");
+  lcd.Cursor(2,0); 
+  lcd.Display("humid:");
+  lcd.Cursor(2,8);
+  lcd.DisplayNum(DHT.humidity);
+  lcd.Cursor(2,11);
+  lcd.Display("%");
+  delay(200);
+}
+//********************************************************************************
+```
 
 项目现象：
 
@@ -1668,6 +3148,41 @@ HC-SR04超声波传感器有四个引脚：Vcc、Trig、Echo和GND。Vcc引脚�
 
 ![](media/477cc941c0c2ad711a6b326f441c49e9.png)
 
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 测距仪表
+ * 描述 : 使用超声波模块测量距离.
+ * 作者 : www.keyes-robot.com
+*/
+const int TrigPin = 27; // 定义TrigPin
+const int EchoPin = 26; // 定义EchoPin.
+int duration = 0; // 将持续时间的初始值定义为0
+int distance = 0;//定义距离的初始值为0
+void setup() 
+{
+  pinMode(TrigPin , OUTPUT); // 设置trigPin为输出模式
+  pinMode(EchoPin , INPUT); // 设置echoPin为输入模式
+  Serial.begin(115200);  // 设置波特率为115200.
+}
+void loop()
+{
+ // 使trigPin高电平输出持续10μs触发HC_SR04 
+  digitalWrite(TrigPin , HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TrigPin , LOW);
+  // 等待HC-SR04回到高电平，测量这个等待时间
+  duration = pulseIn(EchoPin , HIGH);
+  // 根据时间计算距离
+  distance = (duration/2) / 28.5 ;
+  Serial.print("Distance: ");
+  Serial.print(distance); //串口打印距离值
+  Serial.println("cm");
+  delay(100); //等待100ms之间的pings(大约20pings /秒).
+}
+//**********************************************************************************
+```
+
 上传代码成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：串口监视器窗口将打印超声波传感器和物体之间的距离值。
 
 ![](media/8e9a99c61434bf735b6e34d92d60d69f.png)
@@ -1681,6 +3196,80 @@ HC-SR04超声波传感器有四个引脚：Vcc、Trig、Echo和GND。Vcc引脚�
 ![](media/6596aa78b3aceb528058e22b3a26ed52.png)
 
 项目现象：
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 测距仪表
+ * 描述 : 四个led由超声波测距控制.
+ * 作者 : www.keyes-robot.com
+*/
+const int TrigPin = 27;    // 定义TrigPin
+const int EchoPin = 26;    // 定义EchoPin.
+const int PIN_LED1 = 19;    // 定义PIN_LED1
+const int PIN_LED2 = 18;    // 定义PIN_LED2
+const int PIN_LED3 = 17;    // 定义PIN_LED3
+const int PIN_LED4 = 16;    // 定义PIN_LED4
+int duration = 0;    // 将持续时间的初始值定义为0
+int distance = 0;   // 定义距离的初始值为0
+void setup() 
+{
+  pinMode(TrigPin , OUTPUT); // 设置trigPin为输出模式
+  pinMode(EchoPin , INPUT); // 设置echoPin为输入模式
+  pinMode(PIN_LED1 , OUTPUT);  // 设置PIN_LED1为输出模式
+  pinMode(PIN_LED2 , OUTPUT);  // 设置PIN_LED2为输出模式
+  pinMode(PIN_LED3 , OUTPUT);  // 设置PIN_LED3为输出模式
+  pinMode(PIN_LED4 , OUTPUT);  // 设置PIN_LED4为输出模式
+  Serial.begin(115200);  // 设置波特率为115200.
+}
+void loop()
+{
+// 使trigPin高电平输出持续10μs触发HC_SR04 
+  digitalWrite(TrigPin , HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TrigPin , LOW);
+// 等待HC-SR04回到高电平，测量这个等待时间
+  duration = pulseIn(EchoPin , HIGH);
+// 根据时间计算距离
+  distance = (duration/2) / 28.5 ;
+  Serial.print("Distance: ");
+  Serial.print(distance); //串口打印距离值
+  Serial.println("cm");
+  if ( distance <= 7 )
+  {
+    digitalWrite(PIN_LED1, HIGH);
+  }
+  else
+  {
+    digitalWrite(PIN_LED1, LOW);
+  }
+  if ( distance <= 14 )
+  {
+    digitalWrite(PIN_LED2, HIGH);
+  }
+  else
+  {
+    digitalWrite(PIN_LED2, LOW);
+  }
+  if ( distance <= 21 )
+  {
+    digitalWrite(PIN_LED3, HIGH);
+  }
+  else
+  {
+    digitalWrite(PIN_LED3, LOW);
+  }
+  if ( distance <= 28 )
+  {
+    digitalWrite(PIN_LED4, HIGH);
+  }
+  else
+  {
+    digitalWrite(PIN_LED4, LOW);
+  }
+}     
+//**********************************************************************************
+```
 
 项目代码上传成功后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：串口监视器窗口将打印超声波传感器和物体之间的距离值，另外，当我们用手在超声波传感器前移动时，相应的LED会亮起来。
 
@@ -1708,7 +3297,7 @@ HC-SR04超声波传感器有四个引脚：Vcc、Trig、Echo和GND。Vcc引脚�
 
 热敏电阻的电阻值与温度的关系为：
 
-![](media/04312ac83502354f253ae6cba9f005dd.wmf)
+![](media/04312ac83502354f253ae6cba9f005dd.jpg)
 
 式中：
 
@@ -1726,7 +3315,7 @@ T1，T2是开尔文温度(绝对温度)，开尔文温度=273.15     +摄氏温�
 
 我们可以利用ADC转换器测得的值来得到热敏电阻的电阻值，然后利用公式来得到温度值。因此，温度公式可以推导为：
 
-![](media/7d6cc89970b6158b40707eb7b5d3b0d5.wmf)
+![](media/7d6cc89970b6158b40707eb7b5d3b0d5.jpg)
 
 读取热敏电阻的值：
 
@@ -1735,6 +3324,30 @@ T1，T2是开尔文温度(绝对温度)，开尔文温度=273.15     +摄氏温�
 ![](media/d1cc8f28e153531547d11ea977c37eca.png)
 
 ![](media/934f77b466c3f5391233dbbe62afecd6.png)
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 读取热敏电阻模拟值
+ * 描述 : 用热敏电阻制作温度计.
+ * 作者 : www.keyes-robot.com
+*/
+#define PIN_ADC1   27
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int adcValue = analogRead(PIN_ADC1);                            // 读ADC引脚
+  double voltage = (float)adcValue / 1023.0 * 3.3;                // 计算电压
+  double Rt = 10 * voltage / (3.3 - voltage);                     //计算热敏电阻的电阻值
+  double tempK = 1 / (1 / (273.15 + 25) + log(Rt / 10) / 3950.0); //计算温度(开尔文)
+  double tempC = tempK - 273.15;                                  //计算温度(摄氏度)
+  Serial.println("Voltage: " + String(voltage) + "V,\t\t" + "Kelvins: " + String(tempK) + "K,\t" + "Temperature: " + String(tempC) + "C");
+  delay(1000);
+}
+//**********************************************************************************
+```
 
 代码上传到树莓派Pico板成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。你会看到的现象是：串口监视器窗口将不断显示热敏电阻当前的电压值和温度值。试着用食指和拇指捏一下热敏电阻(不要碰触导线)一小段时间，你应该会看到温度值增加。
 
@@ -1763,6 +3376,48 @@ T1，T2是开尔文温度(绝对温度)，开尔文温度=273.15     +摄氏温�
 项目代码：
 
 lcd128_32_io库添加完成后，你可以打开我们提供的代码：
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名  : 温度仪表
+ * 描述 : LCD 显示热敏电阻的温度.
+ * 作者 : www.keyes-robot.com
+*/
+#include "lcd128_32_io.h"
+
+#define PIN_ADC1  27
+
+lcd lcd(20, 21); //创建 lCD128 *32 引脚，sda->20， scl->21
+
+void setup()  {
+  lcd.Init(); //初始化
+  lcd.Clear();  //清除
+}
+char string[10];
+
+void loop() {
+  int adcValue = analogRead(PIN_ADC1);                            //读ADC引脚
+  double voltage = (float)adcValue / 1023.0 * 3.3;                //计算电压
+  double Rt = 10 * voltage / (3.3 - voltage);                     //计算热敏电阻的电阻值
+  double tempK = 1 / (1 / (273.15 + 25) + log(Rt / 10) / 3950.0); //计算温度(开尔文)
+  double tempC = tempK - 273.15;                                  //计算温度(摄氏度)
+  lcd.Cursor(0,0); //设置显示位置
+  lcd.Display("Voltage:"); //设置显示参数
+  lcd.Cursor(0,8);
+  lcd.DisplayNum(voltage);
+  lcd.Cursor(0,11);
+  lcd.Display("V");
+  lcd.Cursor(2,0); 
+  lcd.Display("tempC:");
+  lcd.Cursor(2,8);
+  lcd.DisplayNum(tempC);
+  lcd.Cursor(2,11);
+  lcd.Display("C");
+  delay(200);
+}
+//**********************************************************************************
+```
 
 项目现象：
 
@@ -1802,6 +3457,29 @@ lcd128_32_io库添加完成后，你可以打开我们提供的代码：
 
 ![](media/29629f4ded6b09ca14050716373dcf26.png)![](media/e7f75540c95c680f6ef9b70704a5cafb.png)
 
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 4x4矩阵键盘显示 
+ * 描述 : 获取矩阵键盘的值
+ * 作者 : www.keyes-robot.com
+*/
+#include "Keypad.h"
+
+void setup(){
+  Serial.begin(115200);
+  keyInit();
+}
+
+void loop(){
+  char keyValue = getKey(0);
+  if (keyValue != '\0')
+    Serial.println(keyValue);
+  delay(50);
+}
+//**********************************************************************************
+```
+
 上传代码成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：按下键盘，串口监视器窗口将打印对应的键值，如下图所示。
 
 ![](media/67de90c660afbba9172078400ff14737.png)
@@ -1815,6 +3493,67 @@ Keypad Door的电路图和接线图：
 ![](media/ff4c106ffcb5041252558ceef89c4006.png)
 
 项目现象：
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 键盘控制门
+ * 描述 : 制作一个简单的密码锁.
+ * 作者 : www.keyes-robot.com
+*/
+#include "Keypad.h"
+#include <Servo.h>
+
+Servo  myservo;     // 创建舵机对象来控制舵机
+int servoPin = 2;   // 定义舵机引脚
+int buzzerPin = 0; // 定义蜂鸣器引脚
+
+String passWord = "1234"; // 保存正确的密码
+String keyIn; 
+
+void setup() {
+  keyInit();
+  myservo.attach(servoPin);  // 将舵机在servoPin上安装到舵机对象上
+  myservo.write(0);                     // 设定舵机的初始位置
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(115200);
+  keyIn = "";
+  Serial.println(keyIn);
+}
+
+void loop() {
+  char keyPressed = getKey(0);        // 获取字符输入
+  if (keyPressed!='\0') {             // 处理输入字符
+    digitalWrite(buzzerPin, HIGH);    // 每次按下该键时发出提示音
+    delay(200);
+    digitalWrite(buzzerPin, LOW);
+    keyIn += keyPressed;              // 保存输入字符
+    Serial.println(keyPressed);       // 输入后判断正确性
+    if (keyIn.length() == 4) {
+      bool isRight = true;            // 保存密码是否正确
+      if( passWord != keyIn){
+        isRight = !true;
+      }
+      if (isRight) {                  // 输入的密码是否正确
+        myservo.attach(servoPin);
+        myservo.write(90);            // 舵机旋转到90°
+        delay(2000);                  // 延迟一段时间
+        myservo.write(0);             // 舵机旋转到0°
+        Serial.println("passWord right!");
+      }
+      else {                          // 输入密码错误
+        digitalWrite(buzzerPin, HIGH);// 输入错误密码提示音
+        delay(1000);
+        digitalWrite(buzzerPin, LOW);
+        Serial.println("passWord error!");
+      }
+      keyIn = ""; // 将输入字符数重置为0
+    }
+  }
+  delay(200);
+}
+//**********************************************************************************
+```
 
 项目代码上传成功后，利用USB线上电，你会看到的现象是：按键盘输入4个字符的密码，如果输入正确（正确密码：1234），舵机会转动一定角度，然后回到原来的位置。如果输入错误，将发出输入错误警报。
 
@@ -1863,6 +3602,31 @@ Keypad Door的电路图和接线图：
 
 ![](media/5a132241d4bc918d86182d2a4b232ed9.png)
 
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 解码红外信号
+ * 描述 : 解码红外遥控器，通过串口打印出来.
+ * 作者 : www.keyes-robot.com
+*/
+#include "IR.h"
+#define IR_Pin 16
+
+void setup() {
+  Serial.begin(115200);
+  IR_Init(IR_Pin);
+}
+
+void loop() {
+  if(flagCode){
+    int irValue = IR_Decode(flagCode);
+    Serial.println(irValue, HEX);
+    IR_Release();
+  }
+}
+//**********************************************************************************
+```
+
 代码上传到树莓派Pico板成功之后，利用USB线上电，打开串口监视器，设置波特率为115200。可以看到的现象是：将红外遥控器发射器对准红外接收头，按下红外控制器上的按键，串口监视器窗口将打印当前接收到的按键编码值。
 
 ![](media/b928161e22a7c0ee94977850ca706cda.png)
@@ -1878,6 +3642,109 @@ Keypad Door的电路图和接线图：
 ![](media/5a2531a167131af693af10189b4afe36.png)
 
 项目现象：
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : 红外控制声音和LED
+ * 描述 : 红外遥控控制RGB和无源蜂鸣器.
+ * 作者 : www.keyes-robot.com
+*/
+#include "IR.h"
+
+#define irPin 16
+#define R_Pin 19
+#define G_Pin 18
+#define B_Pin 17
+#define buzzerPin 15
+
+void setup() {
+  Serial.begin(115200);
+  IR_Init(irPin);
+  pinMode(R_Pin, OUTPUT);
+  pinMode(G_Pin, OUTPUT);
+  pinMode(B_Pin, OUTPUT);
+  pinMode(buzzerPin, OUTPUT);
+}
+
+void loop() {
+  if(flagCode){
+    int irValue = IR_Decode(flagCode);
+    Serial.println(irValue, HEX);
+    handleControl(irValue);
+    IR_Release();
+  }
+}
+
+void handleControl(unsigned long value) {
+
+  // 处理命令
+  if (value == 0xFF6897) // 接收数字“1”
+  { 
+      analogWrite(R_Pin, 255); //共阴极LED，高电平点亮LED.
+      analogWrite(G_Pin, 0);
+      analogWrite(B_Pin, 0);
+      tone(buzzerPin, 262);//DO音响1秒
+      delay(1000);
+  }
+   else if (value == 0xFF9867) // 接收数字“2”
+   { 
+      analogWrite(R_Pin, 0); 
+      analogWrite(G_Pin, 255); //共阴极LED，高电平点亮LED.
+      analogWrite(B_Pin, 0);
+      tone(buzzerPin, 294);//Re音响750毫秒
+      delay(750);
+   }
+    else if (value == 0xFFB04F) // 接收数字“3”
+   { 
+      analogWrite(R_Pin, 0); 
+      analogWrite(G_Pin, 0);
+      analogWrite(B_Pin, 255); //共阴极LED，高电平点亮LED.
+      tone(buzzerPin, 330);//Mi音响625毫秒
+      delay(625);
+    }
+    else if (value == 0xFF30CF) // 接收数字 '4'
+   {  
+      analogWrite(R_Pin, 255); 
+      analogWrite(G_Pin, 255);
+      analogWrite(B_Pin, 0);
+      tone(buzzerPin, 349);//Fa 音响500毫秒
+      delay(500);
+    }
+    else if (value == 0xFF18E7) // 接收数字 '5'
+   {  
+      analogWrite(R_Pin, 255); 
+      analogWrite(G_Pin, 0);
+      analogWrite(B_Pin, 255);
+      tone(buzzerPin, 392);//So音响375毫秒
+      delay(375);
+    }
+    else if (value == 0xFF7A85)  // 接收数字 '6'
+   {  
+      analogWrite(R_Pin, 0); 
+      analogWrite(G_Pin, 255);
+      analogWrite(B_Pin, 255);
+      tone(buzzerPin, 440);//La音响250毫秒
+      delay(250);
+    }
+    else if (value == 0xFF10EF)  // 接收数字 '7'
+   {   
+      analogWrite(R_Pin, 255); 
+      analogWrite(G_Pin, 255);
+      analogWrite(B_Pin, 255);
+      tone(buzzerPin, 494);//Si音响125毫秒
+      delay(125);
+    }
+    else{
+      analogWrite(R_Pin, 0); 
+      analogWrite(G_Pin, 0);
+      analogWrite(B_Pin, 0);
+      noTone(buzzerPin);//Si音响125毫秒
+      delay(1000);
+      }
+  }
+//**********************************************************************************
+```
 
 项目代码上传成功后，利用USB线上电，你会看到的现象是：按红外遥控器的1~7键，可以听到do、re、mi、fa、sol、la、si等蜂鸣器的声音，同时RGB分别亮红灯，绿灯，蓝灯，黄灯，洋红灯，蓝绿灯，白灯。按其他另一按键（除1-7键以外），蜂鸣器就停止播放，RGB熄灭。
 
@@ -1979,7 +3846,8 @@ A.点击“文件”
 通过工具对ESP8266进行安装：（推荐使用这种方法）
 
 A.点击“文件”
-→“首选项”，在“附加开发板管理器网址：”框中复制粘贴这个地址：http://arduino.esp8266.com/stable/package_esp8266com_index.json，然后点击“好”保存这个地址。
+→“首选项”，在“附加开发板管理器网址：”框中复制粘贴这个地址：http://arduino.esp8266.com/stable/package_esp8266com_index.json
+然后点击“好”保存这个地址。
 
 ![](media/2070dd1d46f6190084bba232667e8e0e.png)
 
@@ -2002,18 +3870,137 @@ B.使用“esp8266一键安装arduino板_2.5.0版.exe”，一键安装，此方
 
 注意：打开IDE后，一定要先设置好ESP8266板型和COM口。手机和设备需要连接在同一个WiFi上，如果家里没有WiFi需要打开手机热点共享WiFi，打开手机热点共享WiFi是最好的方法。
 
-实验现象：
-
 特别注意：需要先将项目代码中的用户Wifi名称和用户Wifi密码改成你们自己的Wifi名称和Wifi密码。
 
 ![](media/18a5a8dea6bf0248eb84ed745fa8d39c.png)
-
-
 
 Wifi名称和Wifi密码修改后，确保USB转ESP-01S WIFI模块串口测试扩展板上的拨码开关已经拨到Uart Download
 端，并且也确定USB转ESP-01S WIFI模块串口测试扩展板已经插入电脑的USB口。然后按照前面方法设置ESP8266板型和COM口，IDE右下角会显示对应的ESP8266板型和COM口，再点击![](media/b1feab597beaa43e4293f7cb6d085551.png)将测试代码上传到ESP8266串口WIFI ESP-01模块上，上传成功。（注意：如果上传失败，在板型和COM口没问题下，将USB转ESP-01S WIFI模块串口测试扩展板从电脑的USB口拔下来再次插到电脑的USB口）
 
 ![](media/d2df7c7ea5d614a9baad102eb953ff66.png)
+
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : Wifi测试
+ * 描述 : Wifi模块测试Wifi的ip
+ * 作者 : www.keyes-robot.com
+*/
+#include <ESP8266WiFi.h>
+#include <ESP8266mDNS.h>
+#include <WiFiClient.h>
+
+#ifndef STASSID
+//#define STASSID "your-ssid"
+//#define STAPSK  "your-password"
+#define STASSID "ChinaNet-2.4G-0DF0"   //用户的wifi名称
+#define STAPSK  "ChinaNet@233"       //用户的wifi密码
+#endif
+
+const char* ssid = STASSID;
+const char* password = STAPSK;
+
+// 端口80的TCP服务器将响应HTTP需求
+WiFiServer server(80);
+
+void setup(void) {
+  Serial.begin(115200);
+
+  //  连接 WiFi 
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  Serial.println("");
+
+  // 等待连接
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("");
+  Serial.print("Connected to ");
+  Serial.println(ssid);
+  Serial.print("IP address: ");
+  Serial.println(WiFi.localIP());
+
+  // 设置mDNS响应器::
+  // - 在这个例子中。第一个参数是域名
+  //   完全限定域名是“esp8266.local”
+  // - 第二个参数是IP地址
+  //   通过WiFi发送IP地址
+  if (!MDNS.begin("esp8266")) {
+    Serial.println("Error setting up MDNS responder!");
+    while (1) {
+      delay(1000);
+    }
+  }
+  Serial.println("mDNS responder started");
+
+  // 激活TCP (HTTP)服务器
+  server.begin();
+  Serial.println("TCP server started");
+
+  // 将服务器加入MDNS-SD
+  MDNS.addService("http", "tcp", 80);
+}
+
+void loop(void) {
+
+  MDNS.update();
+  Serial.print("Connected to ");
+  Serial.println(ssid);
+  Serial.print("IP address: ");
+  Serial.println(WiFi.localIP());
+  delay(1000); 
+  // 检查客户端是否已连接
+  WiFiClient client = server.available();
+  if (!client) {
+    return;
+  }
+  Serial.println("");
+  Serial.println("New client");
+
+  // 等待来自客户端的有效数据
+  while (client.connected() && !client.available()) {
+    delay(1);
+  }
+
+  // 读取HTTP需求的第一行
+  String req = client.readStringUntil('\r');
+
+  // HTTP要求的第一行如下所示:“GET /path HTTP/1.1”
+  // 通过查找空格来检索“/path”部分
+  int addr_start = req.indexOf(' ');
+  int addr_end = req.indexOf(' ', addr_start + 1);
+  if (addr_start == -1 || addr_end == -1) {
+    Serial.print("Invalid request: ");
+    Serial.println(req);
+    return;
+  }
+  req = req.substring(addr_start + 1, addr_end);
+  Serial.print("Request: ");
+  Serial.println(req);
+  client.flush();
+
+  String s;
+  if (req == "/") {
+    IPAddress ip = WiFi.localIP();
+    String ipStr = String(ip[0]) + '.' + String(ip[1]) + '.' + String(ip[2]) + '.' + String(ip[3]);
+    s = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n<!DOCTYPE HTML>\r\n<html>Hello from ESP8266 at ";
+    s += ipStr;
+    s += "</html>\r\n\r\n";
+    Serial.println("Sending 200");
+  } else {
+    s = "HTTP/1.1 404 Not Found\r\n\r\n";
+    Serial.println("Sending 404");
+  }
+  client.print(s);
+
+  Serial.println("Done with client");
+}
+//**********************************************************************************
+```
+
+实验现象：
 
 WIFI实验代码上传成功后，先将USB转ESP-01S WIFI模块串口测试扩展板从电脑的USB口拔下来，再将USB转ESP-01S WIFI模块串口测试扩展板上的拨码开关拨到Flash Boot
 端，然后再次插到电脑的USB口上。打开串口监视器，设置波特率为115200，即可看到你的WIFI信息，如下图所示：
@@ -2054,11 +4041,9 @@ ESP8266 代码：
 
 注意：打开Arduino IDE后，一定要先设置好ESP8266板型和COM口。手机和设备需要连接在同一个WiFi上，如果家里没有WiFi需要打开手机热点共享WiFi，打开手机热点共享WiFi是最好的方法。
 
-特别注意：需要先将项目代码
+特别注意：需要先将项目代码中的用户Wifi名称和用户Wifi密码改成你们自己的Wifi名称和Wifi密码。
 
 ![](media/18a5a8dea6bf0248eb84ed745fa8d39c.png)
-
-中的用户Wifi名称和用户Wifi密码改成你们自己的Wifi名称和Wifi密码。
 
 Wifi名称和Wifi密码修改后，确保USB转ESP-01S WiFi模块串口测试扩展板上的拨码开关已经拨到Uart Download
 端，并且也确定USB转ESP-01S WIFI模块串口测试扩展板已经插入电脑的USB口。然后按照项目32中的方法设置ESP8266板型和COM口，IDE右下角会显示对应的ESP8266板型和COM口，再点击![](media/b1feab597beaa43e4293f7cb6d085551.png)将ESP8266
@@ -2097,7 +4082,133 @@ WiFi Smart Home项目代码：
 
 注意：打开Arduino IDE后，一定要先设置好树莓派Pico板的板型和COM口。如果家里没有WiFi需要打开手机热点共享WiFi.
 
- 实现现象：
+```cpp
+//**********************************************************************************
+/*  
+ * 文件名 : WiFi 智能家居.
+ * 描述 : WiFi APP控制多个传感器/模块工作，实现WiFi智能家居效果.
+ * 作者 : www.keyes-robot.com
+*/
+#include <dht.h>
+dht DHT;
+
+#include<Servo.h>
+Servo myservo;
+
+char wifiData;
+int distance1;
+String dis_str;
+
+const int dhtPin = 2;
+const int relayPin = 27;
+const int trigPin = 17;
+const int echoPin = 16;
+const int servoPin = 9;
+
+int ip_flag = 1;
+int ultra_state = 1;
+int temp_state = 1;
+int humidity_state = 1;
+
+void setup() {
+  Serial1.begin(9600);
+  pinMode(dhtPin, INPUT);
+  pinMode(relayPin, OUTPUT);
+  pinMode(servoPin, OUTPUT);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  digitalWrite(relayPin, LOW); //关闭继电器
+
+  myservo.attach(9);
+
+  //dht.begin();
+}
+
+void loop() {
+  int chk = DHT.read11(dhtPin);
+  if(Serial1.available() > 0)
+  {
+    wifiData = Serial1.read();
+    Serial.print(wifiData);
+    if(wifiData == '#')
+    {
+      ip_flag = 0;
+    }
+    
+    if(ip_flag == 1)
+    {
+      //String ip_addr = Serial.readStringUntil('#');
+      Serial.print(wifiData);
+      if(wifiData == '#')
+      {
+        Serial.println("");
+      }
+      delay(100);
+    }
+  }
+
+  switch(wifiData)
+    {
+      case 'a': digitalWrite(relayPin, HIGH); break;
+      case 'b': digitalWrite(relayPin, LOW); break;
+      case 'c': myservo.write(180); delay(200); break;
+      case 'd': myservo.write(0); delay(200); break;
+      case 'g': while(ultra_state>0)
+                  {
+                    Serial.print("Distance = "); 
+                    Serial.print(checkdistance());
+                    Serial.println("#"); 
+                    Serial1.print("Distance = "); 
+                    Serial1.print(checkdistance());
+                    Serial1.println("#"); 
+                    ultra_state = 0;
+                  }
+                  break;
+      case 'h': ultra_state = 1; break;
+      case 'i': while(temp_state>0)
+                {
+                  Serial.print("Temperature = "); 
+                  Serial.print(DHT.temperature,1);
+                  Serial.println("#");
+                  Serial1.print("Temperature = "); 
+                  Serial1.print(DHT.temperature,1);
+                  Serial1.println("#");
+                  temp_state = 0;
+                }
+                break;
+      case 'j': temp_state = 1; break;
+      case 'k': while(humidity_state > 0)
+                {
+                  Serial.print("Humidity = "); 
+                  Serial.print(DHT.humidity,1);
+                  Serial.println("#");
+                  Serial1.print("Humidity = "); 
+                  Serial1.print(DHT.humidity,1);
+                  Serial1.println("#");
+                  humidity_state = 0;
+                }
+                break;
+      case 'l': humidity_state = 1; break;
+    }
+  
+}
+
+int checkdistance() {
+  digitalWrite(17, LOW);
+  delayMicroseconds(2);
+  digitalWrite(17, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(17, LOW);
+  int distance = pulseIn(16, HIGH) / 58;
+  
+  delay(10);
+  return distance;
+}
+//**********************************************************************************
+```
+
+实现现象：
 
 特别注意：上传项目代码前，需要先将连接到树莓派Pico板的扩展板上的TX和RX的杜邦线先拔下来，要不然代码上传可能不成功。
 
